@@ -14,29 +14,37 @@ struct Provider: TimelineProvider {
         completion(sample())
     }
 
+    /// Keeps the timeline short: WidgetKit renders every entry in advance, and a day of
+    /// per-minute entries pushed the extension past its CPU limit on a real phone.
+    /// Covers the next hour (each minute for the first 15 minutes after a feed, then every
+    /// 5 minutes, then hourly after a day) and asks for a fresh timeline when it runs out.
     func getTimeline(in context: Context, completion: @escaping (Timeline<FeedEntry>) -> Void) {
         let now = Date.now
         let last = FeedingLog.last
         let next = last?.side.other ?? .left
         var entries = [FeedEntry(date: now, last: last, next: next)]
 
-        if let last {
-            let horizon = max(last.date.addingTimeInterval(48 * 3600), now.addingTimeInterval(3600))
-            var date = now
-            while date < horizon {
-                let elapsed = max(0, date.timeIntervalSince(last.date))
-                let step: TimeInterval
-                switch elapsed {
-                case ..<3600: step = 60
-                case ..<86400: step = 300
-                default: step = 3600
-                }
-                date = last.date.addingTimeInterval((floor(elapsed / step) + 1) * step)
-                entries.append(FeedEntry(date: date, last: last, next: next))
-            }
+        guard let last else {
+            completion(Timeline(entries: entries, policy: .never))
+            return
         }
 
-        completion(Timeline(entries: entries, policy: .atEnd))
+        let end = now.addingTimeInterval(3600)
+        var date = now
+        while true {
+            let elapsed = max(0, date.timeIntervalSince(last.date))
+            let step: TimeInterval
+            switch elapsed {
+            case ..<900: step = 60
+            case ..<86_400: step = 300
+            default: step = 3600
+            }
+            date = last.date.addingTimeInterval((floor(elapsed / step) + 1) * step)
+            guard date <= end else { break }
+            entries.append(FeedEntry(date: date, last: last, next: next))
+        }
+
+        completion(Timeline(entries: entries, policy: .after(end)))
     }
 
     private func sample() -> FeedEntry {
