@@ -36,7 +36,7 @@ struct HomeView: View {
                     Button {
                         withAnimation(.easeInOut(duration: 0.6)) { nightLight = true }
                     } label: {
-                        Image(systemName: "moon.fill")
+                        Image(systemName: "lamp.table.fill")
                     }
                     .accessibilityLabel("Night light")
                 }

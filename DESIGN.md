@@ -93,7 +93,7 @@ Dynamic Type stays on everywhere in the app. Buttons grow with it; the hero shri
 Reference canvas is 402 x 874 pt (iPhone 17 Pro). 8 pt grid, 16 pt screen margins.
 
 **Main screen, top to bottom**
-- Toolbar (system, Liquid Glass): Night light (`moon.fill`) leading, History (`clock.arrow.circlepath`) trailing. No title.
+- Toolbar (system, Liquid Glass): Night light (`lamp.table.fill`, a bedside lamp; a moon read as Dark Mode) leading, History (`clock.arrow.circlepath`) trailing. No title.
 - Daisy: 180 pt wide, centred, on a 140 pt `halo` disc. Awake from 7 AM to 9 PM, asleep overnight. The clock decides, not the appearance; Dark Mode only switches her to night colors.
 - Hero time with "ago", then the last feed line 14 pt below.
 - Empty space. It is on purpose.
@@ -129,7 +129,7 @@ Reference canvas is 402 x 874 pt (iPhone 17 Pro). 8 pt grid, 16 pt screen margin
 
 ## Symbols and art
 
-- SF Symbols: `moon.fill` (Night light), `clock.arrow.circlepath` (History), `ellipsis` (menu), `arrow.uturn.backward` (Undo), `l.circle`, `l.circle.fill`, `r.circle`, `r.circle.fill`.
+- SF Symbols: `lamp.table.fill` (Night light), `clock.arrow.circlepath` (History), `ellipsis` (menu), `arrow.uturn.backward` (Undo), `l.circle`, `l.circle.fill`, `r.circle`, `r.circle.fill`.
 - **Fill has two jobs, never on the same surface.** On anything she taps (buttons, widgets, controls), filled means the side she fed on last. In History (ring and rows), filled means Right and outline means Left: rows use `l.circle` and `r.circle.fill`, so each row is the ring's legend and the letter is always there.
 - **Custom symbol `moo.cow`** from [design/glyph-cow.svg](design/glyph-cow.svg): a solid cow head with the eyes and nostrils cut out. One compound path on a 24 unit grid, built to hold at 13 pt. Bring it into the SF Symbols app's custom symbol template (Regular, Small scale as the master; let the app make the other weights) and export to the asset catalog. Used in: inline widget, rectangular widget caption, home widget caption. Nowhere in the app's main screen.
 - **Daisy, the mascot**: [design/mascot-daisy.svg](design/mascot-daisy.svg) (awake) and [design/mascot-daisy-asleep.svg](design/mascot-daisy-asleep.svg) (asleep, night colors). The heart spot on her forehead is the same spot as the app icon: Spot is a close-up of Daisy. She appears on the main screen, in the empty state and on milestone sheets. Nowhere else.
@@ -170,7 +170,7 @@ Alternate icons, picked from the History menu (row label "App Icon", four tiles,
 - **Logging a side:** `.sensoryFeedback(.success, trigger:)`. The fill slides to the side she tapped with `.snappy`. The hero rolls to "now" with `.contentTransition(.numericText())`.
 - **Undo:** fades and scales in from 90%, stays 5 seconds, fades out. Tapping it gives `.impact(.soft)`.
 - **Widgets:** `.invalidatableContent()` on the time and the buttons, so a tap shows a pending state until the save lands.
-- **Daisy by day:** a slow blink every several seconds. Tap her: a wiggle (rotate to 7 degrees and back on a bouncy spring, about half a second), `.impact(.soft)`, a moo and a small serif "moo." that floats up and fades. The moo is picked at random from twelve real cow moos, never the same one twice in a row; about one tap in eight it is a person saying "moo" instead. All public domain, listed in [SOUNDS.md](SOUNDS.md). It plays through the ambient audio session, so the silent switch mutes it.
+- **Daisy by day:** a slow blink every several seconds. Tap her: a wiggle (rotate to 7 degrees and back on a bouncy spring, about half a second), `.impact(.soft)`, a moo and a small serif "moo." that floats up and fades. The moo is picked at random from twelve real cow moos, never the same one twice in a row. Cows only (people saying "moo" were tried and cut). All public domain, listed in [SOUNDS.md](SOUNDS.md). It plays through the ambient audio session, so the silent switch mutes it.
 - **Daisy overnight (9 PM to 7 AM, in either appearance):** asleep. A tap gets a sleepy nod and the soft haptic. She never moos overnight. In Dark Mode by day she is awake in her night colors ([design/mascot-daisy-night.svg](design/mascot-daisy-night.svg)) and moos as usual.
 - **Night light:** a 0.6 second cross-fade in and out.
 - **Milestones:** shown once, as a medium sheet, the next time the app is open after the count is crossed (never on the Lock Screen). Hide spots drift down once and settle. One `.success` haptic. Swipe or tap to dismiss.
