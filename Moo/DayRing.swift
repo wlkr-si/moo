@@ -4,6 +4,8 @@ import SwiftUI
 /// In History, filled means Right and an outline means Left.
 struct DayRing: View {
     let feedings: [Feeding]
+    /// The color behind the ring, so dots cut cleanly out of it.
+    var surface: Color = Palette.background
 
     var body: some View {
         GeometryReader { geo in
@@ -39,13 +41,13 @@ struct DayRing: View {
 
     private func dot(for side: Side) -> some View {
         ZStack {
-            Circle().fill(Palette.background).frame(width: 12, height: 12)
+            Circle().fill(surface).frame(width: 12, height: 12)
             if side == .right {
                 Circle().fill(Palette.text).frame(width: 8.5, height: 8.5)
             } else {
                 Circle()
                     .strokeBorder(Palette.text, lineWidth: 2.2)
-                    .background(Circle().fill(Palette.background))
+                    .background(Circle().fill(surface))
                     .frame(width: 8.5, height: 8.5)
             }
         }

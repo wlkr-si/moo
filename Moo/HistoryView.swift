@@ -4,7 +4,6 @@ import SwiftUI
 struct HistoryView: View {
     @Environment(FeedStore.self) private var store
     @State private var editing: Feeding?
-    @State private var showIcons = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -22,9 +21,6 @@ struct HistoryView: View {
         .sheet(item: $editing) { feeding in
             EditFeedingView(feeding: feeding)
         }
-        .sheet(isPresented: $showIcons) {
-            IconPicker()
-        }
     }
 
     private var header: some View {
@@ -33,20 +29,6 @@ struct HistoryView: View {
                 .font(.largeTitle.weight(.bold))
                 .foregroundStyle(Palette.text)
             Spacer()
-            Menu {
-                Button {
-                    showIcons = true
-                } label: {
-                    Label("App Icon", systemImage: "app.badge")
-                }
-            } label: {
-                Image(systemName: "ellipsis")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(Palette.text)
-                    .frame(width: 44, height: 44)
-                    .glassEffect(.regular.interactive(), in: .circle)
-            }
-            .accessibilityLabel("More")
         }
         .padding(.horizontal, 20)
         .padding(.top, 24)

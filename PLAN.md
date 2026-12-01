@@ -13,7 +13,8 @@ Design rules: [DESIGN.md](DESIGN.md). Mood board: [design/moodboard.html](design
 - Light and dark, Dynamic Type, VoiceOver labels.
 
 **Small extras (quiet, never on the main screen's first glance)**
-- **Night light:** tap the lamp in the toolbar and the screen becomes a soft, dim, warm glow with the last side and time faintly in the middle. The screen stays awake while it is on. Tap anywhere to leave. For a dark nursery.
+- **Menu:** one four-squares button on the main screen opens a bento of sticker-colored cards: History, Night light, App Icon, Daisy, Lock Screen help, Settings (Appearance and Daisy's moo) and About.
+- **Night light:** tap the Night light card in the menu and the screen becomes a soft, dim, warm glow with the last side and time faintly in the middle. The screen stays awake while it is on. Tap anywhere to leave. For a dark nursery.
 - **Day ring:** each day in History opens with a small 24-hour ring, one dot per feed, filled or outlined by side. Her rhythm at a glance, no charts.
 - **Alternate icons:** Spot (default), Daisy and Butter, picked from the History sheet's menu.
 - **Moo:** tap Daisy, the cow on the main screen, and she gives a soft moo and a wiggle (muted by the silent switch). At night she sleeps: a tap gets a sleepy blink, never a moo. Milestones at 100, 500 and 1,000 feeds, with dairy jokes.

@@ -8,7 +8,8 @@ struct HomeView: View {
 
     @ScaledMetric(relativeTo: .largeTitle) private var heroSize: CGFloat = 72
 
-    @State private var showHistory = false
+    @State private var menuOpen = false
+    @State private var destination: MenuDestination?
     @State private var nightLight = false
     @State private var undoFeeding: Feeding?
     @State private var undoTask: Task<Void, Never>?
@@ -32,24 +33,33 @@ struct HomeView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Palette.background.ignoresSafeArea())
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        withAnimation(.easeInOut(duration: 0.6)) { nightLight = true }
-                    } label: {
-                        Image(systemName: "lamp.table.fill")
-                    }
-                    .accessibilityLabel("Night light")
-                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        showHistory = true
+                        withAnimation(.snappy(duration: 0.3)) { menuOpen = true }
                     } label: {
-                        Image(systemName: "clock.arrow.circlepath")
+                        Image(systemName: "square.grid.2x2")
                     }
-                    .accessibilityLabel("History")
+                    .accessibilityLabel("Menu")
                 }
             }
             .tint(Palette.text)
+        }
+        .overlay {
+            if menuOpen {
+                MenuView(
+                    close: { withAnimation(.snappy(duration: 0.25)) { menuOpen = false } },
+                    open: { destination = $0 },
+                    nightLight: { withAnimation(.easeInOut(duration: 0.6)) { nightLight = true } }
+                )
+                .transition(
+                    reduceMotion
+                        ? .opacity
+                        : .asymmetric(
+                            insertion: .scale(scale: 0.94, anchor: .topTrailing).combined(with: .opacity),
+                            removal: .scale(scale: 0.97, anchor: .topTrailing).combined(with: .opacity)
+                        )
+                )
+            }
         }
         .overlay {
             if nightLight {
@@ -62,8 +72,14 @@ struct HomeView: View {
         }
         .statusBarHidden(nightLight)
         .persistentSystemOverlays(nightLight ? .hidden : .automatic)
-        .sheet(isPresented: $showHistory) {
-            HistoryView()
+        .sheet(item: $destination) { destination in
+            switch destination {
+            case .history: HistoryView()
+            case .appIcon: IconPicker()
+            case .lockScreen: LockScreenHelpView()
+            case .settings: SettingsView()
+            case .about: AboutView()
+            }
         }
         .sheet(item: $milestone) { milestone in
             MilestoneView(milestone: milestone)

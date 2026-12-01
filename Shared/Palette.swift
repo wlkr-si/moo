@@ -16,6 +16,13 @@ enum Palette {
     static let rose = Color("MooRose")
     static let clover = Color("MooClover")
 
+    /// Sticker colors for the menu cards. Muted at night so nothing glares in a dark room.
+    static let tileClover = Color("MooTileClover")
+    static let tileBlush = Color("MooTileBlush")
+    static let tileButter = Color("MooTileButter")
+    static let tileSpots = Color("MooTileSpots")
+    static let tileLilac = Color("MooTileLilac")
+
     /// The night light glow. Fixed colors: it is always night when it is on.
     enum NightLight {
         static let center = Color(red: 0x4A / 255, green: 0x2C / 255, blue: 0x12 / 255)

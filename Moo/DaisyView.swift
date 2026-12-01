@@ -5,6 +5,7 @@ import SwiftUI
 struct DaisyView: View {
     var size: CGFloat = 180
     var interactive = true
+    var showsHalo = true
 
     @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -33,7 +34,7 @@ struct DaisyView: View {
     var body: some View {
         ZStack {
             Circle()
-                .fill(Palette.halo)
+                .fill(showsHalo ? Palette.halo : .clear)
                 .frame(width: size * 0.78, height: size * 0.78)
             Image(imageName)
                 .resizable()

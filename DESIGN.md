@@ -12,7 +12,7 @@ Art sources are the SVGs in [design/](design/). This file is the reference for t
 3. **Filled is the side she fed on last.** On anything she can tap, the side she fed on last is a solid fill, like a selected switch, and the other side is an outline. Tapping a side fills it. She switches to the outlined side next time. Lock Screen widgets are one color, so shape carries the meaning and color only supports it. (Decided 2026-12-01 after a real-phone test: a filled "next" side read as "the side I just used".)
 4. **Plain labels, dairy wit.** Buttons and times read instantly at 3 AM. The humor lives in the margins: empty states, milestones, icon names, the App Store.
 5. **Native to the bone.** System fonts, SF Symbols, system materials, haptics and controls. Liquid Glass only where the system puts it. No third-party packages.
-6. **Nothing to set up.** No account, no onboarding, no settings screen, no helper text.
+6. **Nothing to set up.** No account, no onboarding, no helper text. Settings exists but holds only Appearance (System, Light, Dark) and Daisy's moo, and nothing needs changing to start.
 
 ## Color
 
@@ -93,7 +93,7 @@ Dynamic Type stays on everywhere in the app. Buttons grow with it; the hero shri
 Reference canvas is 402 x 874 pt (iPhone 17 Pro). 8 pt grid, 16 pt screen margins.
 
 **Main screen, top to bottom**
-- Toolbar (system, Liquid Glass): Night light (`lamp.table.fill`, a bedside lamp; a moon read as Dark Mode) leading, History (`clock.arrow.circlepath`) trailing. No title.
+- Toolbar (system, Liquid Glass): one button, trailing: `square.grid.2x2`, which opens the menu. No title. Everything that is not logging a feed lives in the menu.
 - Daisy: 180 pt wide, centred, on a 140 pt `halo` disc. Awake from 7 AM to 9 PM, asleep overnight. The clock decides, not the appearance; Dark Mode only switches her to night colors.
 - Hero time with "ago", then the last feed line 14 pt below.
 - Empty space. It is on purpose.
@@ -103,8 +103,20 @@ Reference canvas is 402 x 874 pt (iPhone 17 Pro). 8 pt grid, 16 pt screen margin
 - Undo: a glass capsule (`.glassEffect`, 46 pt tall) centred 20 pt above the buttons for 5 seconds after a log.
 - The side buttons are solid, never glass.
 
+**Menu** (decided 2026-12-01: Bento layout in Sticker colors)
+- Opens over the main screen, scaling up from the four-squares button (0.94, top trailing, `.snappy`). Cards pop in one after another with a soft spring; Reduce Motion fades.
+- Header: the Spot icon, "Moo", and a glass close button where the four-squares button was.
+- Cards, each a small preview of where it leads, in sticker colors (`tileClover`, `tileBlush`, `tileButter`, `tileLilac`, `tileSpots`, muted at night):
+  - History (full width, clover): today's Day ring and the last three feeds.
+  - Night light (tall, the warm glow): a lamp and two faint sparkles. Opens the night light over the menu.
+  - App Icon (blush): the three icons fanned, the current one in front.
+  - Daisy (butter): Daisy peeking from the corner. Tap her right there for a moo.
+  - Lock Screen (full width, cream): a tiny Lock Screen with the widget. Opens a three-step how-to.
+  - Settings (lilac) and About (cow spots), side by side.
+- Small cards sit slightly tilted like stickers (about 1 degree) and straighten when pressed. Sheets open over the menu, so closing one returns to it.
+
 **History sheet**
-- Large detent, system grabber, `background` color. "History" title top left; a glass `ellipsis` menu top right (App Icon picker lives here).
+- Large detent, system grabber, `background` color. "History" title top left.
 - Each day: a 56 pt Day ring, then the day name. Under it one `card` with 24 pt continuous corners; rows 52 pt tall with `hairline` dividers: side symbol, side name, time at the trailing edge.
 - Swipe to delete, tap to edit (system controls).
 
@@ -129,7 +141,7 @@ Reference canvas is 402 x 874 pt (iPhone 17 Pro). 8 pt grid, 16 pt screen margin
 
 ## Symbols and art
 
-- SF Symbols: `lamp.table.fill` (Night light), `clock.arrow.circlepath` (History), `ellipsis` (menu), `arrow.uturn.backward` (Undo), `l.circle`, `l.circle.fill`, `r.circle`, `r.circle.fill`.
+- SF Symbols: `square.grid.2x2` (menu), `lamp.table.fill` (Night light), `gearshape.fill` (Settings), `xmark` (close), `arrow.uturn.backward` (Undo), `l.circle`, `l.circle.fill`, `r.circle`, `r.circle.fill`.
 - **Fill has two jobs, never on the same surface.** On anything she taps (buttons, widgets, controls), filled means the side she fed on last. In History (ring and rows), filled means Right and outline means Left: rows use `l.circle` and `r.circle.fill`, so each row is the ring's legend and the letter is always there.
 - **Custom symbol `moo.cow`** from [design/glyph-cow.svg](design/glyph-cow.svg): a solid cow head with the eyes and nostrils cut out. One compound path on a 24 unit grid, built to hold at 13 pt. Bring it into the SF Symbols app's custom symbol template (Regular, Small scale as the master; let the app make the other weights) and export to the asset catalog. Used in: inline widget, rectangular widget caption, home widget caption. Nowhere in the app's main screen.
 - **Daisy, the mascot**: [design/mascot-daisy.svg](design/mascot-daisy.svg) (awake) and [design/mascot-daisy-asleep.svg](design/mascot-daisy-asleep.svg) (asleep, night colors). The heart spot on her forehead is the same spot as the app icon: Spot is a close-up of Daisy. She appears on the main screen, in the empty state and on milestone sheets. Nowhere else.
@@ -157,7 +169,7 @@ Icon Composer build:
 - The flat SVGs carry no shadow or gloss. Icon Composer supplies those.
 - Check it on a Home Screen in default, dark, tinted and clear before shipping, and at Settings size (29 pt).
 
-Alternate icons, picked from the History menu (row label "App Icon", four tiles, the current one ringed in `text`):
+Alternate icons, picked from the App Icon card in the menu (three tiles, the current one ringed in `text`):
 
 | Name | File | What it is |
 | --- | --- | --- |
