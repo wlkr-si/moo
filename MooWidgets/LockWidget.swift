@@ -37,7 +37,6 @@ private struct LockWidgetView: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 4) {
                 Image("moo.cow")
-                    .imageScale(.small)
                     .accessibilityHidden(true)
                 if let last = entry.last {
                     Text(last.side.name)

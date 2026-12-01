@@ -22,7 +22,6 @@ private struct HomeWidgetView: View {
         VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 4) {
                 Image("moo.cow")
-                    .imageScale(.small)
                     .accessibilityHidden(true)
                 Text(entry.last.map(MooTime.lastLine) ?? "\(entry.next.name) next")
                     .lineLimit(1)
