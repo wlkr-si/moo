@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moo: which side next?</title>
+<meta name="description" content="Moo is a free, open-source breastfeeding side tracker for iPhone. Tap Left or Right on the Lock Screen; Moo shows which side is next.">
+<meta name="theme-color" content="#FBF5EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14100D" media="(prefers-color-scheme: dark)">
+<style>:root{--bg:#FBF5EA;--card:#F0E6D6;--text:#2A211C;--quiet:#6F6157;--line:rgba(42,33,28,.14);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#14100D;--card:#231B16;--text:#EADDCB;--quiet:#9B8C7F;--line:rgba(234,221,203,.14)}}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--text)}
+body{margin:0;font:17px/1.55 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:560px;margin:0 auto;padding:72px 24px 40px}
+.icon{width:88px;height:88px;border-radius:20px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+h1{font-size:56px;line-height:1;margin:22px 0 6px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:22px;margin:32px 0 6px;font-weight:800}
+.voice{font-family:ui-serif,"New York",Georgia,serif;font-style:italic;font-size:22px;color:var(--quiet);margin:0 0 28px}
+p{margin:0 0 14px}a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px}a:hover{text-decoration-color:currentColor}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.links a{display:inline-block;padding:10px 16px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font-weight:700;font-size:15px}
+.daisy{margin:44px 0 0}
+footer{max-width:560px;margin:0 auto;padding:24px 24px 56px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--quiet);font-size:14px}
+.small{color:var(--quiet);font-size:15px}</style>
+</head>
+<body>
+<main>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" aria-hidden="true" viewBox="0 0 100 100"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBF2"/><stop offset="1" stop-color="#F2E6D2"/></linearGradient><linearGradient id="ht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#352A23"/><stop offset="1" stop-color="#211914"/></linearGradient></defs><rect id="background" width="100" height="100" fill="url(#bg)"/><g id="spots" fill="#2A211C"><path d="M-6 -6H39C41 8 34 17 24 19C13 21 9 31 -6 30Z"/><path d="M106 106H64C62 95 69 88 79 87C89 86 93 77 106 77Z"/><path d="M-6 60C3 57 11 62 10 70C9 78 2 81 -6 79Z"/></g><g id="heart" transform="rotate(-7 50 52)"><path d="M50 81.5C47.6 81.5 45.4 80 43 78C32.5 69.5 19.6 59.5 18.4 44C17.5 31.8 26.2 22.6 37.4 23C43.4 23.2 47.4 26 49.4 29.8C49.9 30.8 51.3 30.8 51.8 29.8C54.2 25.6 59.2 22.4 65.6 22.8C76.8 23.5 83.6 33.4 81.4 45.6C78.9 59.8 66.6 70 57 78C54.6 80 52.4 81.5 50 81.5Z" fill="url(#ht)"/></g></svg>
+</div>
+<h1>Moo</h1>
+<p class="voice">Which side next? Moo knows.</p>
+<p>Moo is a small iPhone app for nursing mothers. Tap Left or Right on your Lock Screen when a feed starts, and Moo shows which side is next and how long it has been: on the Lock Screen, the Home Screen, in StandBy and in the app.</p>
+<p>No account. No ads. No bull. Your feeds stay on your phone.</p>
+<ul class="links">
+<li><a href="https://github.com/wlkr-si/moo/issues/new">Get help or report a bug</a></li>
+<li><a href="/privacy/">Privacy</a></li>
+<li><a href="https://github.com/wlkr-si/moo">Source code</a></li>
+</ul>
+<div class="daisy"><svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" aria-hidden="true" viewBox="0 0 100 100"><path d="M36 25C31 20 30 13 34 8C38 11 42 16 44 21Z" fill="#F2C45A"/><path d="M64 25C69 20 70 13 66 8C62 11 58 16 56 21Z" fill="#F2C45A"/>
+<path d="M30 40C24 33 13 32 6 37C9 47 19 52 30 49Z" fill="#2A211C"/><path d="M27.5 42C23 38.5 17 38 12.5 39.5C15 44.5 21 47 27.5 46.5Z" fill="#F0A9B4"/>
+<path d="M70 40C76 33 87 32 94 37C91 47 81 52 70 49Z" fill="#2A211C"/><path d="M72.5 42C77 38.5 83 38 87.5 39.5C85 44.5 79 47 72.5 46.5Z" fill="#F0A9B4"/>
+<rect x="27" y="19" width="46" height="66" rx="23" fill="#FFFDF8"/>
+<g transform="translate(57.5 34.5) rotate(13) scale(.215)"><path d="M50 81.5C47.6 81.5 45.4 80 43 78C32.5 69.5 19.6 59.5 18.4 44C17.5 31.8 26.2 22.6 37.4 23C43.4 23.2 47.4 26 49.4 29.8C49.9 30.8 51.3 30.8 51.8 29.8C54.2 25.6 59.2 22.4 65.6 22.8C76.8 23.5 83.6 33.4 81.4 45.6C78.9 59.8 66.6 70 57 78C54.6 80 52.4 81.5 50 81.5Z" fill="#2A211C" transform="translate(-50 -52)"/></g>
+<circle cx="40" cy="52" r="3.3" fill="#2A211C"/><circle cx="41.1" cy="50.9" r="1" fill="#fff"/><circle cx="60" cy="52" r="3.3" fill="#2A211C"/><circle cx="61.1" cy="50.9" r="1" fill="#fff"/>
+<ellipse cx="50" cy="71" rx="22.5" ry="14.5" fill="#F0A9B4"/>
+<ellipse cx="43" cy="70" rx="2.6" ry="3.7" fill="#B95A74"/><ellipse cx="57" cy="70" rx="2.6" ry="3.7" fill="#B95A74"/>
+<path d="M46 77.5Q50 80 54 77.5" fill="none" stroke="#B95A74" stroke-width="1.5" stroke-linecap="round"/></svg>
+</div>
+</main>
+<footer><span>Moo is free and open source.</span><a href="https://wlkr.si"><picture><source srcset="https://wlkr.si/brand/part-of-wlkr-si-dark.svg" media="(prefers-color-scheme: dark)"><img src="https://wlkr.si/brand/part-of-wlkr-si-light.svg" alt="Part of WLKR.SI" width="184" height="32"></picture></a></footer>
+</body>
+</html>

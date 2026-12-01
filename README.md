@@ -1,5 +1,8 @@
 # Moo
 
+[![Part of WLKR.SI](https://wlkr.si/brand/part-of-wlkr-si-light.svg#gh-light-mode-only)](https://wlkr.si)
+[![Part of WLKR.SI](https://wlkr.si/brand/part-of-wlkr-si-dark.svg#gh-dark-mode-only)](https://wlkr.si)
+
 Which side next? A small, free, open-source breastfeeding side tracker for iPhone, built Lock Screen first.
 
 Tap Left or Right on the Lock Screen when a feed starts. Moo shows which side is next and how long it has been. No account, no ads, no data leaves the phone.
@@ -15,6 +18,10 @@ Requires Xcode 27 and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew i
 make project   # generate Moo.xcodeproj from project.yml
 make sim       # build and run in the simulator
 ```
+
+## Website
+
+`site/` is the support and privacy page at [moo.wlkr.si](https://moo.wlkr.si), a static Cloudflare Worker deployed with Wrangler from the WLKR.SI website checkout.
 
 ## License
 
