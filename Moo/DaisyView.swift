@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Daisy, the mascot. Awake and blinking by day; asleep at night. Tap her by day for a soft moo and a wiggle.
+/// Daisy, the mascot. Awake and blinking from 7 AM to 9 PM, asleep overnight, whatever the appearance.
+/// Dark Mode only changes her colors. Tap her while she is awake for a soft moo and a wiggle.
 struct DaisyView: View {
     var size: CGFloat = 180
     var interactive = true
@@ -13,15 +14,28 @@ struct DaisyView: View {
     @State private var moos = 0
     @State private var taps = 0
     @State private var nods = 0
+    @State private var clock = Date.now
 
-    private var asleep: Bool { scheme == .dark }
+    private var asleep: Bool { Self.isSleepTime(clock) }
+
+    /// Overnight, when a moo could wake the baby.
+    static func isSleepTime(_ date: Date) -> Bool {
+        let hour = Calendar.current.component(.hour, from: date)
+        return hour >= 21 || hour < 7
+    }
+
+    private var imageName: String {
+        if asleep { return "DaisyAsleep" }
+        if scheme == .dark { return blinking ? "DaisyAsleep" : "DaisyNight" }
+        return blinking ? "DaisyBlink" : "Daisy"
+    }
 
     var body: some View {
         ZStack {
             Circle()
                 .fill(Palette.halo)
                 .frame(width: size * 0.78, height: size * 0.78)
-            Image(asleep ? "DaisyAsleep" : (blinking ? "DaisyBlink" : "Daisy"))
+            Image(imageName)
                 .resizable()
                 .scaledToFit()
                 .frame(width: size, height: size)
@@ -65,6 +79,12 @@ struct DaisyView: View {
         .onTapGesture { if interactive { tap() } }
         .sensoryFeedback(.impact(flexibility: .soft), trigger: taps)
         .task(id: asleep) { await blinkLoop() }
+        .task {
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(60))
+                clock = .now
+            }
+        }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Daisy")
         .accessibilityAddTraits(interactive ? .isButton : [])

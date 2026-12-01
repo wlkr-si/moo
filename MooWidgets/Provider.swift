@@ -16,7 +16,7 @@ struct Provider: TimelineProvider {
 
     /// Keeps the timeline short: WidgetKit renders every entry in advance, and a day of
     /// per-minute entries pushed the extension past its CPU limit on a real phone.
-    /// Covers the next hour (each minute for the first 15 minutes after a feed, then every
+    /// Covers the next hour (each minute for the first 30 minutes after a feed, then every
     /// 5 minutes, then hourly after a day) and asks for a fresh timeline when it runs out.
     func getTimeline(in context: Context, completion: @escaping (Timeline<FeedEntry>) -> Void) {
         let now = Date.now
@@ -35,7 +35,7 @@ struct Provider: TimelineProvider {
             let elapsed = max(0, date.timeIntervalSince(last.date))
             let step: TimeInterval
             switch elapsed {
-            case ..<900: step = 60
+            case ..<1800: step = 60
             case ..<86_400: step = 300
             default: step = 3600
             }

@@ -95,7 +95,7 @@ Reference canvas is 402 x 874 pt (iPhone 17 Pro). 8 pt grid, 16 pt screen margin
 
 **Main screen, top to bottom**
 - Toolbar (system, Liquid Glass): Night light (`moon.fill`) leading, History (`clock.arrow.circlepath`) trailing. No title.
-- Daisy: 180 pt wide, centred, on a 140 pt `halo` disc. Awake by day, asleep at night.
+- Daisy: 180 pt wide, centred, on a 140 pt `halo` disc. Awake from 7 AM to 9 PM, asleep overnight. The clock decides, not the appearance; Dark Mode only switches her to night colors.
 - Hero time with "ago", then the last feed line 14 pt below.
 - Empty space. It is on purpose.
 - Two big buttons side by side at the bottom: Left on the left, Right on the right, always. 16 pt margins, 10 pt gap, 196 pt tall (never under 160), continuous corners at 40 pt.
@@ -172,7 +172,7 @@ Alternate icons, picked from the History menu (row label "App Icon", four tiles,
 - **Undo:** fades and scales in from 90%, stays 5 seconds, fades out. Tapping it gives `.impact(.soft)`.
 - **Widgets:** `.invalidatableContent()` on the time and the buttons, so a tap shows a pending state until the save lands.
 - **Daisy by day:** a slow blink every several seconds. Tap her: a wiggle (rotate to 7 degrees and back on a bouncy spring, about half a second), `.impact(.soft)`, a soft moo and a small serif "moo." that floats up and fades. The moo plays through the ambient audio session, so the silent switch mutes it.
-- **Daisy at night:** asleep. A tap gets one sleepy blink and the soft haptic. She never moos at night.
+- **Daisy overnight (9 PM to 7 AM, in either appearance):** asleep. A tap gets a sleepy nod and the soft haptic. She never moos overnight. In Dark Mode by day she is awake in her night colors ([design/mascot-daisy-night.svg](design/mascot-daisy-night.svg)) and moos as usual.
 - **Night light:** a 0.6 second cross-fade in and out.
 - **Milestones:** shown once, as a medium sheet, the next time the app is open after the count is crossed (never on the Lock Screen). Hide spots drift down once and settle. One `.success` haptic. Swipe or tap to dismiss.
 - **Reduce Motion:** cross-fades only. No wiggle, no drifting spots.
