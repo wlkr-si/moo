@@ -9,7 +9,7 @@ Art sources are the SVGs in [design/](design/). This file is the reference for t
 
 1. **One tap, anywhere.** Every surface logs a side with one tap: Lock Screen, Home Screen, StandBy, Control Center, the Action Button and Siri.
 2. **Night first.** Most feeds happen in the dark. Warm darks, no pure white, an amber fill instead of a bright one, huge targets, silence.
-3. **Filled is next.** On anything she can tap, the next side is a solid fill and the last side is an outline. Lock Screen widgets are one color, so shape carries the meaning and color only supports it.
+3. **Filled is the side she fed on last.** On anything she can tap, the side she fed on last is a solid fill, like a selected switch, and the other side is an outline. Tapping a side fills it. She switches to the outlined side next time. Lock Screen widgets are one color, so shape carries the meaning and color only supports it. (Decided 2026-12-01 after a real-phone test: a filled "next" side read as "the side I just used".)
 4. **Plain labels, dairy wit.** Buttons and times read instantly at 3 AM. The humor lives in the margins: empty states, milestones, icon names, the App Store.
 5. **Native to the bone.** System fonts, SF Symbols, system materials, haptics and controls. Liquid Glass only where the system puts it. No third-party packages.
 6. **Nothing to set up.** No account, no onboarding, no settings screen, no helper text.
@@ -24,8 +24,8 @@ Asset catalog color sets, each with an Any (Day) and Dark (Night) appearance. Th
 | `card` | Cream `#F0E6D6` | Stall `#231B16` | The outlined (last) button, History rows |
 | `text` | Ink `#2A211C` | Moonmilk `#EADDCB` | Primary text. Never pure white |
 | `quiet` | Hide `#6F6157` | Hide `#9B8C7F` | Secondary text, "ago" |
-| `next` | Ink `#2A211C` | Glow `#D6A651` | The filled (next) button |
-| `onNext` | Milk `#FBF5EA` | Barn `#14100D` | Text on the filled button |
+| `selected` (asset `MooNext`) | Ink `#2A211C` | Glow `#D6A651` | The filled button: the side she fed on last |
+| `onSelected` (asset `MooOnNext`) | Milk `#FBF5EA` | Barn `#14100D` | Text on the filled button |
 | `hairline` | Ink at 16% | Moonmilk at 14% | The 1.5 pt outline of the last button, row dividers |
 | `halo` | Sun `#F6D58A` | Stall `#231B16` | The disc behind Daisy |
 | `butter` | `#F2C45A` | `#B98F45` | Daisy's horns, milestone spots. Decoration only |
@@ -33,7 +33,7 @@ Asset catalog color sets, each with an Any (Day) and Dark (Night) appearance. Th
 | `rose` | `#B95A74` | `#8E4A5E` | Daisy's nostrils and smile only |
 | `clover` | `#BCD4AC` | same | The Daisy alternate icon only |
 
-- `AccentColor` = `next` (Ink by day, Glow by night).
+- `AccentColor` = `selected` (Ink by day, Glow by night).
 - Why the fill changes color: by day the strongest shape on a cream screen is ink. At night a cream slab that size would glare in a dark nursery, so the fill becomes a dim amber, like a night light.
 - Night light screen: radial gradient `#4A2C12` (centre) to `#2A190B` to `#0E0906` (edge). Text `#D39E55`, side at 70% opacity, time at 66%.
 
@@ -57,7 +57,7 @@ Checked contrast (WCAG 2, AA needs 4.5:1 for text, 3:1 for large text):
 | Night light side (large text, faint on purpose) | 3.41:1 |
 | Night light time (large text, faint on purpose) | 3.18:1 |
 
-Lock Screen widgets render in the system's vibrant style: no custom colors there. On the Home Screen, mark the filled button `.widgetAccentable()` so tinted and clear Home Screens keep "filled is next".
+Lock Screen widgets render in the system's vibrant style: no custom colors there. On the Home Screen, mark the filled button `.widgetAccentable()` so tinted and clear Home Screens keep "filled is the last side".
 
 ## Type
 
@@ -72,7 +72,6 @@ Two system voices, no custom fonts.
 | "ago" after the hero | `.title2` semibold, `quiet` | Same baseline as the hero. Hidden when the hero is "now" |
 | Last feed ("Left · 1:28 AM") | `.title3` medium, `quiet` | |
 | Big button label | `.largeTitle` bold; heavy on the filled one | |
-| "Next" tag | `.callout` semibold, `onNext` at 70% | Sits above the label inside the filled button |
 | Undo | `.body` semibold | |
 | History title | `.largeTitle` bold | Drawn in the sheet's content, so it stays Rounded |
 | Day header ("Today") | `.title2` heavy | |
@@ -85,7 +84,7 @@ Two system voices, no custom fonts.
 | Rectangular widget caption | `.subheadline` bold; the time part semibold at 70% | |
 | Rectangular widget button | `.headline` heavy | |
 | Circular widget | Letter 27 pt heavy; time 13 pt bold | Fixed sizes; the system scales the widget |
-| Home widget | Caption `.caption` bold `quiet`; time `.title` heavy; "ago" `.footnote` semibold; button `.callout` bold; "Next" `.caption2` semibold | |
+| Home widget | Caption `.caption` bold `quiet`; time `.title` heavy; "ago" `.footnote` semibold; button `.callout` bold, heavy on the filled one | |
 
 Dynamic Type stays on everywhere in the app. Buttons grow with it; the hero shrinks before it wraps.
 
@@ -99,7 +98,7 @@ Reference canvas is 402 x 874 pt (iPhone 17 Pro). 8 pt grid, 16 pt screen margin
 - Hero time with "ago", then the last feed line 14 pt below.
 - Empty space. It is on purpose.
 - Two big buttons side by side at the bottom: Left on the left, Right on the right, always. 16 pt margins, 10 pt gap, 196 pt tall (never under 160), continuous corners at 40 pt.
-  - Next side: solid `next`, label in `onNext`, "Next" tag above the label.
+  - Last side: solid `selected`, label in `onSelected`, heavy. No tags on either button. No fill before the first feed.
   - Last side: `card` fill with a 1.5 pt `hairline` stroke, label in `text`. No tag.
 - Undo: a glass capsule (`.glassEffect`, 46 pt tall) centred 20 pt above the buttons for 5 seconds after a log.
 - The side buttons are solid, never glass.
@@ -115,23 +114,23 @@ Reference canvas is 402 x 874 pt (iPhone 17 Pro). 8 pt grid, 16 pt screen margin
 - No axis labels at 56 pt. No chart, no score, no goal.
 
 **Night light**
-- Full screen, status bar and home indicator hidden, the gradient above. The next side at 76 pt and "2h 14m ago" under it, both faint. Nothing else. Tap anywhere to leave.
+- Full screen, status bar and home indicator hidden, the gradient above. The side she fed on last at 76 pt and "2h 14m ago" under it, both faint. Nothing else. Tap anywhere to leave.
 - Keep the screen awake while it is on.
 
 **Lock Screen widgets** (system vibrant, one color)
-- Rectangular: caption row (cow glyph, last side, time since), then two capsule buttons 46 pt tall with a 5 pt gap. Next is solid with the label knocked out (`.blendMode(.destinationOut)` inside a `.compositingGroup()`); last is a 1.8 pt outline. Both buttons log.
-- Circular: a disc split down the middle. The next side's half is solid with its letter knocked out; the other half holds the time since, stacked ("2h" over "14m", or "now"). The solid half is on the left for Left and on the right for Right.
-- Inline: cow glyph, then "Right next · 2h 14m".
-- Controls: `l.circle` and `r.circle`; the next side uses the `.fill` variant.
+- Rectangular: caption row (cow glyph, last side, time since), then two capsule buttons 46 pt tall with a 5 pt gap. The last side is solid with the label knocked out (`.blendMode(.destinationOut)` inside a `.compositingGroup()`); the other is a 1.8 pt outline. Both buttons log.
+- Circular: a disc split down the middle. The last side's half is solid with its letter knocked out; the other half holds the time since, stacked ("2h" over "14m", or "now"). The solid half is on the left for Left and on the right for Right.
+- Inline: cow glyph, then "Left · 2h 14m" (the last side).
+- Controls: `l.circle` and `r.circle`; the last side uses the `.fill` variant.
 
 **Home Screen small widget (also StandBy)**
-- `background` container. Caption (cow glyph, last side and clock time), the time since as the hero, then two buttons 62 pt tall with 19 pt corners that copy the app's buttons, "Next" tag included.
+- `background` container. Caption (cow glyph, last side and clock time), the time since as the hero, then two buttons 62 pt tall with 19 pt corners that copy the app's buttons: the last side filled, no tags.
 - One ink hide spot bleeds off the top right corner (same shape language as the icon). In StandBy the system drops the background; the spot goes too.
 
 ## Symbols and art
 
 - SF Symbols: `moon.fill` (Night light), `clock.arrow.circlepath` (History), `ellipsis` (menu), `arrow.uturn.backward` (Undo), `l.circle`, `l.circle.fill`, `r.circle`, `r.circle.fill`.
-- **Fill has two jobs, never on the same surface.** On anything she taps (buttons, widgets, controls), filled means next. In History (ring and rows), filled means Right and outline means Left: rows use `l.circle` and `r.circle.fill`, so each row is the ring's legend and the letter is always there.
+- **Fill has two jobs, never on the same surface.** On anything she taps (buttons, widgets, controls), filled means the side she fed on last. In History (ring and rows), filled means Right and outline means Left: rows use `l.circle` and `r.circle.fill`, so each row is the ring's legend and the letter is always there.
 - **Custom symbol `moo.cow`** from [design/glyph-cow.svg](design/glyph-cow.svg): a solid cow head with the eyes and nostrils cut out. One compound path on a 24 unit grid, built to hold at 13 pt. Bring it into the SF Symbols app's custom symbol template (Regular, Small scale as the master; let the app make the other weights) and export to the asset catalog. Used in: inline widget, rectangular widget caption, home widget caption. Nowhere in the app's main screen.
 - **Daisy, the mascot**: [design/mascot-daisy.svg](design/mascot-daisy.svg) (awake) and [design/mascot-daisy-asleep.svg](design/mascot-daisy-asleep.svg) (asleep, night colors). The heart spot on her forehead is the same spot as the app icon: Spot is a close-up of Daisy. She appears on the main screen, in the empty state and on milestone sheets. Nowhere else.
 - **Hide spots**: the soft ink blobs from the icon. Allowed on the home widget corner, milestone sheets (as confetti, in butter, blush and moonmilk) and App Store screenshots. Nowhere else.
@@ -168,10 +167,10 @@ Alternate icons, picked from the History menu (row label "App Icon", four tiles,
 
 ## Motion and haptics
 
-- **Logging a side:** `.sensoryFeedback(.success, trigger:)`. The fill and the "Next" tag move to the other button with `.snappy`. The hero rolls to "now" with `.contentTransition(.numericText())`.
+- **Logging a side:** `.sensoryFeedback(.success, trigger:)`. The fill slides to the side she tapped with `.snappy`. The hero rolls to "now" with `.contentTransition(.numericText())`.
 - **Undo:** fades and scales in from 90%, stays 5 seconds, fades out. Tapping it gives `.impact(.soft)`.
 - **Widgets:** `.invalidatableContent()` on the time and the buttons, so a tap shows a pending state until the save lands.
-- **Daisy by day:** a slow blink every several seconds. Tap her: a wiggle (rotate to 7 degrees and back on a bouncy spring, about half a second), `.impact(.soft)`, a soft moo and a small serif "moo." that floats up and fades. The moo plays through the ambient audio session, so the silent switch mutes it.
+- **Daisy by day:** a slow blink every several seconds. Tap her: a wiggle (rotate to 7 degrees and back on a bouncy spring, about half a second), `.impact(.soft)`, a moo and a small serif "moo." that floats up and fades. The moo is picked at random from twelve real cow moos, never the same one twice in a row; about one tap in eight it is a person saying "moo" instead. All public domain, listed in [SOUNDS.md](SOUNDS.md). It plays through the ambient audio session, so the silent switch mutes it.
 - **Daisy overnight (9 PM to 7 AM, in either appearance):** asleep. A tap gets a sleepy nod and the soft haptic. She never moos overnight. In Dark Mode by day she is awake in her night colors ([design/mascot-daisy-night.svg](design/mascot-daisy-night.svg)) and moos as usual.
 - **Night light:** a 0.6 second cross-fade in and out.
 - **Milestones:** shown once, as a medium sheet, the next time the app is open after the count is crossed (never on the Lock Screen). Hide spots drift down once and settle. One `.success` haptic. Swipe or tap to dismiss.
@@ -180,17 +179,17 @@ Alternate icons, picked from the History menu (row label "App Icon", four tiles,
 
 ## Words
 
-**Function words are plain and never change:** Left, Right, Next, Undo, History, Today, Yesterday, App Icon. Sides are always whole words; the letters L and R appear only inside circles where space is tight.
+**Function words are plain and never change:** Left, Right, Undo, History, Today, Yesterday, App Icon. Sides are always whole words; the letters L and R appear only inside circles where space is tight.
 
 **Times**
 - Under a minute: "now".
 - Then "12m ago", "2h 14m ago". On the main screen the "ago" is the smaller, quieter word after the hero.
 - After 24 hours: "Yesterday 11:40 PM", then the date.
-- Rectangular widget: "Left · 2h 14m ago". Inline widget: "Right next · 2h 14m". Circular widget: "2h" over "14m"; past ten hours, hours only.
+- Rectangular widget: "Left · 2h 14m ago". Inline widget: "Left · 2h 14m". Circular widget: "2h" over "14m"; past ten hours, hours only.
 - The last feed line: "Left · 1:28 AM".
 
 **VoiceOver**
-- Buttons: "Log left side" and "Log right side"; the next one adds "next".
+- Buttons: "Log left side" and "Log right side"; the filled one adds "last used".
 - Hero: "2 hours 14 minutes since the last feed, left side".
 - Day ring: "Yesterday, 8 feeds".
 

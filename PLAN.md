@@ -8,12 +8,12 @@ Design rules: [DESIGN.md](DESIGN.md). Mood board: [design/moodboard.html](design
 
 **In**
 - Log a feed as Left or Right with one tap from: the Lock Screen widget, the Home Screen and StandBy widget, two controls (Lock Screen corners, Control Center, Action Button) and Siri ("Moo left", "Moo right").
-- See the next side and the time since the last feed on the Lock Screen (rectangular, circular and inline widgets), the Home Screen and in the app.
+- See the side she fed on last (filled, like a selected switch) and the time since on the Lock Screen (rectangular, circular and inline widgets), the Home Screen and in the app.
 - History: a list grouped by day. Swipe to delete. Tap to change the side or the time.
 - Light and dark, Dynamic Type, VoiceOver labels.
 
 **Small extras (quiet, never on the main screen's first glance)**
-- **Night light:** tap the moon in the toolbar and the screen becomes a soft, dim, warm glow with the next side and time faintly in the middle. The screen stays awake while it is on. Tap anywhere to leave. For a dark nursery.
+- **Night light:** tap the moon in the toolbar and the screen becomes a soft, dim, warm glow with the last side and time faintly in the middle. The screen stays awake while it is on. Tap anywhere to leave. For a dark nursery.
 - **Day ring:** each day in History opens with a small 24-hour ring, one dot per feed, filled or outlined by side. Her rhythm at a glance, no charts.
 - **Alternate icons:** Spot (default), Daisy and Butter, picked from the History sheet's menu.
 - **Moo:** tap Daisy, the cow on the main screen, and she gives a soft moo and a wiggle (muted by the silent switch). At night she sleeps: a tap gets a sleepy blink, never a moo. Milestones at 100, 500 and 1,000 feeds, with dairy jokes.
@@ -37,7 +37,7 @@ Design rules: [DESIGN.md](DESIGN.md). Mood board: [design/moodboard.html](design
 | One action | A single `LogFeedingIntent(side:)` powers every surface | Widget buttons, controls, Siri, Shortcuts and the Action Button all run the same code. Fix it once, fixed everywhere. |
 | Fixing a mis-tap | A log within 2 minutes of the previous one replaces it | Tapping the wrong side on the Lock Screen is fixed by tapping the right one. A double tap never makes two feeds. |
 | What the time means | Time since she tapped | Tap at the start of a feed; feeding intervals are usually counted start to start. |
-| Next side | The opposite of the last logged side | Matches the switch-sides habit. No settings. |
+| What is filled | The side she fed on last | She thinks "which side did I just use". A filled button reads as selected, and tapping a side fills it. Decided 2026-12-01 after a real-phone test; the first build filled the next side and it read backwards. |
 | Privacy | No account, no network, no analytics | App Store privacy label: Data Not Collected. |
 | Project file | XcodeGen `project.yml` is the source of truth; the `.xcodeproj` is generated and not committed | The project stays readable text that any agent can edit. `brew install xcodegen` once. |
 | Identity | Bundle `si.wlkr.moo`, widgets `si.wlkr.moo.widgets`, App Group `group.si.wlkr.moo`, team `QP9SJRTA44` | Existing Apple developer account, automatic signing. |
@@ -76,7 +76,7 @@ The rule that keeps it simple: **views only read; only `FeedingLog` writes; ever
 ### App
 
 - `MooApp`: one `WindowGroup` with `HomeView`. An `@Observable` model reloads from `FeedingLog` on launch, whenever the app becomes active, and after its own writes.
-- `HomeView`: the main screen from the mood board: Daisy, the time since the last feed as the hero, the last side and clock time, and the two big buttons with "Next" on the filled one. The buttons call `FeedingLog.log` (the same path the widget uses). Undo shows for 5 seconds after a log.
+- `HomeView`: the main screen from the mood board: Daisy, the time since the last feed as the hero, the last side and clock time, and the two big buttons, the last side filled. The buttons call `FeedingLog.log` (the same path the widget uses). Undo shows for 5 seconds after a log.
 - `HistoryView`: a sheet from the toolbar, grouped by day. Swipe to delete, tap to edit.
 - `EditFeedingView`: side picker and time picker.
 - `MooShortcuts` (`AppShortcutsProvider`): phrases "\(.applicationName) left", "\(.applicationName) right", "Log left side in \(.applicationName)". These also appear in Shortcuts and the Action Button picker.
@@ -84,10 +84,10 @@ The rule that keeps it simple: **views only read; only `FeedingLog` writes; ever
 ### Widgets
 
 - `LockWidget` (`accessoryRectangular`, `accessoryCircular`, `accessoryInline`)
-  - Rectangular: caption (cow glyph, last side, time since) and two buttons, Left and Right, next one filled. Each button runs `LogFeedingIntent`.
-  - Circular: a disc split down the middle. The next side's half is solid with its letter; the other half holds the time since. Tapping opens the app.
-  - Inline: "Right next · 2h 14m".
-- `HomeWidget` (`systemSmall`): last side and clock time, the time since as the hero, and two buttons with "Next" on the filled one. Shows in StandBy too, which suits a nightstand.
+  - Rectangular: caption (cow glyph, last side, time since) and two buttons, Left and Right, the last side filled. Each button runs `LogFeedingIntent`.
+  - Circular: a disc split down the middle. The last side's half is solid with its letter; the other half holds the time since. Tapping opens the app.
+  - Inline: "Left · 2h 14m".
+- `HomeWidget` (`systemSmall`): last side and clock time, the time since as the hero, and two buttons, the last side filled. Shows in StandBy too, which suits a nightstand.
 - `LogLeftControl`, `LogRightControl` (`ControlWidgetButton`): `l.circle` and `r.circle`.
 - Timeline: one entry per minute for the first hour after the last feed, then every 5 minutes up to 24 hours. A tap reloads it at once. Use the system's self-updating date text instead if a built-in style reads like "2h 14m".
 
@@ -95,7 +95,7 @@ The rule that keeps it simple: **views only read; only `FeedingLog` writes; ever
 
 - **Lock Screen taps need Face ID first.** Apple runs widget buttons only on an unlocked phone. On a Face ID iPhone she looks at it and taps; it feels like one step. Showing the side and time works while locked.
 - Widgets get a limited number of refreshes per day. Moo only reloads when something is logged, so it never runs out.
-- Lock Screen widgets are drawn in one color by the system, which is why "next" is filled and "last" is an outline.
+- Lock Screen widgets are drawn in one color by the system, which is why the last side is filled and the other is an outline.
 
 ## One-day build
 

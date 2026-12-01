@@ -23,7 +23,7 @@ private struct HomeWidgetView: View {
             HStack(spacing: 4) {
                 Image("moo.cow")
                     .accessibilityHidden(true)
-                Text(entry.last.map(MooTime.lastLine) ?? "\(entry.next.name) next")
+                Text(entry.last.map(MooTime.lastLine) ?? "Moo")
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
                     .invalidatableContent()
@@ -45,7 +45,7 @@ private struct HomeWidgetView: View {
             Palette.background
                 .overlay(alignment: .topTrailing) {
                     hideSpot
-                        .fill(colorScheme == .dark ? Palette.card : Palette.next)
+                        .fill(colorScheme == .dark ? Palette.card : Palette.selected)
                         .frame(width: 39, height: 39)
                 }
         }
@@ -73,28 +73,21 @@ private struct HomeWidgetView: View {
     }
 
     private func button(_ side: Side) -> some View {
-        let isNext = side == entry.next
+        let isLast = side == entry.last?.side
         let fullColor = renderingMode == .fullColor
         let shape = RoundedRectangle(cornerRadius: 19)
         return Button(intent: LogFeedingIntent(side: side)) {
-            VStack(spacing: 1) {
-                if isNext {
-                    Text("Next")
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(Palette.onNext.opacity(0.7))
-                }
-                Text(side.name)
-                    .font(.callout.bold())
-                    .foregroundStyle(isNext ? Palette.onNext : Palette.text)
-            }
+            Text(side.name)
+                .font(.callout.weight(isLast ? .heavy : .bold))
+                .foregroundStyle(isLast ? Palette.onSelected : Palette.text)
             .lineLimit(1)
             .minimumScaleFactor(0.75)
             .frame(maxWidth: .infinity)
             .frame(height: 62)
-            .blendMode(isNext && !fullColor ? .destinationOut : .normal)
+            .blendMode(isLast && !fullColor ? .destinationOut : .normal)
             .background {
-                if isNext {
-                    shape.fill(fullColor ? Palette.next : .primary)
+                if isLast {
+                    shape.fill(fullColor ? Palette.selected : .primary)
                 } else {
                     if fullColor { shape.fill(Palette.card) }
                     shape.strokeBorder(fullColor ? Palette.hairline : .primary, lineWidth: 1.5)
@@ -102,12 +95,11 @@ private struct HomeWidgetView: View {
             }
             .compositingGroup()
             .contentShape(shape)
-            .widgetAccentable(isNext)
+            .widgetAccentable(isLast)
         }
         .buttonStyle(.plain)
         .invalidatableContent()
-        .accessibilityLabel("Log \(side.name.lowercased()) side")
-        .accessibilityHint(isNext ? "Next" : "")
+        .accessibilityLabel(isLast ? "Log \(side.name.lowercased()) side, last used" : "Log \(side.name.lowercased()) side")
     }
 
     private var hideSpot: Path {

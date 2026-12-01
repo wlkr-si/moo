@@ -7,7 +7,7 @@ struct LockWidget: Widget {
             LockWidgetView(entry: entry)
         }
         .configurationDisplayName("Moo Lock Screen")
-        .description("See the next side and the time since the last feed.")
+        .description("See the side you fed on last and the time since.")
         .supportedFamilies([.accessoryRectangular, .accessoryCircular, .accessoryInline])
         .contentMarginsDisabled()
     }
@@ -47,7 +47,7 @@ private struct LockWidgetView: View {
                         .monospacedDigit()
                         .invalidatableContent()
                 } else {
-                    Text("\(entry.next.name) next")
+                    Text("Moo")
                         .fontWeight(.bold)
                 }
             }
@@ -65,10 +65,10 @@ private struct LockWidgetView: View {
     }
 
     private func rectangularButton(_ side: Side) -> some View {
-        let isNext = side == entry.next
+        let isLast = side == entry.last?.side
         return Button(intent: LogFeedingIntent(side: side)) {
             ZStack {
-                if isNext {
+                if isLast {
                     Capsule().fill(.primary)
                     Text(side.name)
                         .blendMode(.destinationOut)
@@ -79,15 +79,14 @@ private struct LockWidgetView: View {
             }
             .font(.headline.weight(.heavy))
             .compositingGroup()
-            .widgetAccentable(isNext)
+            .widgetAccentable(isLast)
             .frame(maxWidth: .infinity)
             .frame(height: 46)
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .invalidatableContent()
-        .accessibilityLabel("Log \(side.name.lowercased()) side")
-        .accessibilityHint(isNext ? "Next" : "")
+        .accessibilityLabel(isLast ? "Log \(side.name.lowercased()) side, last used" : "Log \(side.name.lowercased()) side")
     }
 
     private var circular: some View {
@@ -107,10 +106,10 @@ private struct LockWidgetView: View {
     }
 
     private func circularHalf(_ side: Side) -> some View {
-        let isNext = side == entry.next
+        let isLast = side == entry.last?.side
         let times = entry.last.map { MooTime.circular(since: $0.date, now: entry.date) }
         return ZStack {
-            if isNext {
+            if isLast {
                 Rectangle().fill(.primary)
                 Text(side.letter)
                     .font(.system(size: 27, weight: .heavy))
@@ -125,26 +124,29 @@ private struct LockWidgetView: View {
                     .font(.system(size: 13, weight: .bold))
                     .monospacedDigit()
                     .invalidatableContent()
+                } else {
+                    Text(side.letter)
+                        .font(.system(size: 22, weight: .heavy))
+                        .opacity(0.8)
                 }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .compositingGroup()
-        .widgetAccentable(isNext)
+        .widgetAccentable(isLast)
     }
 
     private var circularAccessibilityLabel: String {
-        guard let last = entry.last else { return "\(entry.next.name) next" }
+        guard let last = entry.last else { return "No feeds yet" }
         let elapsed = MooTime.spoken(since: last.date, now: entry.date)
-        return "\(entry.next.name) next, \(elapsed) since the last feed"
+        return "\(last.side.name) last, \(elapsed) ago"
     }
 
     private var inline: some View {
-        let title = "\(entry.next.name) next"
         let caption = if let last = entry.last {
-            "\(title) · \(MooTime.short(since: last.date, now: entry.date))"
+            "\(last.side.name) · \(MooTime.short(since: last.date, now: entry.date))"
         } else {
-            title
+            "Moo"
         }
         return Label {
             Text(caption)

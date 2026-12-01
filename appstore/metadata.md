@@ -20,10 +20,10 @@ Which side next? Moo knows.
 
 Moo remembers which side you fed on last, so you don't have to.
 
-Tap Left or Right on your Lock Screen when a feed starts. Moo shows which side is next and how long it has been, right on your Lock Screen, your Home Screen and in StandBy on the nightstand.
+Tap Left or Right on your Lock Screen when a feed starts. Moo shows the side you fed on last and how long it has been, right on your Lock Screen, your Home Screen and in StandBy on the nightstand.
 
 • One tap from the Lock Screen, the Home Screen, Control Center, the Action Button or Siri ("Moo left").
-• The next side is always the filled one. The time since the last feed is always there.
+• The side you fed on last is always the filled one, so you know to switch. The time since is always there.
 • History keeps every feed, with a little day ring that shows your rhythm.
 • A night light for dark nurseries.
 • Made for 3 AM: warm darks, big buttons, and no sound unless you ask Daisy for a moo.

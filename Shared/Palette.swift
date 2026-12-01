@@ -6,8 +6,9 @@ enum Palette {
     static let card = Color("MooCard")
     static let text = Color("MooText")
     static let quiet = Color("MooQuiet")
-    static let next = Color("MooNext")
-    static let onNext = Color("MooOnNext")
+    /// The side she fed on last: the filled button, pill or half.
+    static let selected = Color("MooNext")
+    static let onSelected = Color("MooOnNext")
     static let hairline = Color("MooHairline")
     static let halo = Color("MooHalo")
     static let butter = Color("MooButter")

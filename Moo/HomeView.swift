@@ -25,7 +25,7 @@ struct HomeView: View {
                     .padding(.top, 18)
                 Spacer(minLength: 12)
                 undo
-                SideButtons(next: store.next, onLog: log)
+                SideButtons(selected: store.last?.side, onLog: log)
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 8)
@@ -53,7 +53,7 @@ struct HomeView: View {
         }
         .overlay {
             if nightLight {
-                NightLightView(next: store.next, last: store.last, now: store.now) {
+                NightLightView(last: store.last, now: store.now) {
                     withAnimation(.easeInOut(duration: 0.6)) { nightLight = false }
                 }
                 .transition(.opacity)

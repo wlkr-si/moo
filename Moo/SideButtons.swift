@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// The two big buttons. Left is always on the left. The next side carries the solid fill and the "Next" tag,
-/// and the fill slides across when a side is logged.
+/// The two big buttons. Left is always on the left. The side she fed on last is filled, like a selected
+/// switch; tapping a side logs it and the fill slides to the side she tapped. No fill before the first feed.
 struct SideButtons: View {
-    let next: Side
+    let selected: Side?
     let onLog: (Side) -> Void
 
     @ScaledMetric(relativeTo: .largeTitle) private var height: CGFloat = 196
@@ -22,9 +22,10 @@ struct SideButtons: View {
                     }
                 }
                 shape
-                    .fill(Palette.next)
+                    .fill(Palette.selected)
                     .frame(width: width)
-                    .offset(x: next == .left ? 0 : width + gap)
+                    .offset(x: selected == .right ? width + gap : 0)
+                    .opacity(selected == nil ? 0 : 1)
                 HStack(spacing: gap) {
                     ForEach(Side.allCases, id: \.self) { side in
                         Button {
@@ -35,30 +36,23 @@ struct SideButtons: View {
                                 .contentShape(shape)
                         }
                         .buttonStyle(PressStyle())
-                        .accessibilityLabel(side == next ? "Log \(side.name.lowercased()) side, next" : "Log \(side.name.lowercased()) side")
+                        .accessibilityLabel(side == selected ? "Log \(side.name.lowercased()) side, last used" : "Log \(side.name.lowercased()) side")
+                        .accessibilityAddTraits(side == selected ? .isSelected : [])
                     }
                 }
             }
-            .animation(.snappy, value: next)
+            .animation(.snappy, value: selected)
         }
         .frame(height: min(max(height, 160), 260))
     }
 
     private func label(for side: Side) -> some View {
-        let isNext = side == next
-        return VStack(spacing: 2) {
-            Text("Next")
-                .font(.callout.weight(.semibold))
-                .opacity(isNext ? 0.7 : 0)
-            Text(side.name)
-                .font(.largeTitle.weight(isNext ? .heavy : .bold))
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-            Text("Next")
-                .font(.callout.weight(.semibold))
-                .hidden()
-        }
-        .foregroundStyle(isNext ? Palette.onNext : Palette.text)
+        let isSelected = side == selected
+        return Text(side.name)
+            .font(.largeTitle.weight(isSelected ? .heavy : .bold))
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .foregroundStyle(isSelected ? Palette.onSelected : Palette.text)
     }
 }
 
