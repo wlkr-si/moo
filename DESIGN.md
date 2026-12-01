@@ -111,9 +111,18 @@ Reference canvas is 402 x 874 pt (iPhone 17 Pro). 8 pt grid, 16 pt screen margin
   - Night light (tall, the warm glow): a lamp and two faint sparkles. Opens the night light over the menu.
   - App Icon (blush): the three icons fanned, the current one in front.
   - Daisy (butter): Daisy peeking from the corner. Tap her right there for a moo.
-  - Lock Screen (full width, cream): a tiny Lock Screen with the widget. Opens a three-step how-to.
+  - Timer (peach) and Lock Screen (cream), side by side. Timer shows a timer symbol and "Off", or a bell and "Nudge at 6:30 PM" when the reminder is on. Lock Screen shows a tiny Lock Screen with the widget and opens a three-step how-to.
   - Settings (lilac) and About (cow spots), side by side.
 - Small cards sit slightly tilted like stickers (about 1 degree) and straighten when pressed. Sheets open over the menu, so closing one returns to it.
+
+**Timer sheet**
+- Medium and large detents. "Timer" title, then one card per time feature. Today: the next-feed reminder.
+- Reminder card: Daisy on her halo, a toggle "Next-feed reminder" with a status line ("Next nudge at 6:30 PM" or "After your next feed"), then when on: After (2h, 2½h, 3h, 3½h, 4h, segmented, default 3h), Sound (Moo, Chime, None, default Moo), and a peach "Try it" capsule that sends a sample in a few seconds.
+- First time on, iPhone asks for permission. If she says no, a quiet line and an "Open Settings" link.
+
+**Reminder notification**
+- Title: "It's been 3 hours". Body: "Last was Left at 1:17 PM." Daisy's face (on her halo) as the picture. Sound: a random cow moo, a chime, or none; always follows the silent switch. Normal interruption level, never Time Sensitive by default.
+- One per feed. It moves every time a feed is logged, undone, edited or deleted. Never repeats, never nags.
 
 **History sheet**
 - Large detent, system grabber, `background` color. "History" title top left.

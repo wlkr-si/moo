@@ -39,6 +39,18 @@ enum MooTime {
         }
     }
 
+    /// "2 hours", "2½ hours", "3 hours".
+    static func interval(minutes: Int) -> String {
+        let hours = minutes / 60
+        let half = minutes % 60 >= 30 ? "½" : ""
+        return "\(hours)\(half) \(hours == 1 && half.isEmpty ? "hour" : "hours")"
+    }
+
+    /// "2h", "2½h", "3h".
+    static func intervalShort(minutes: Int) -> String {
+        "\(minutes / 60)\(minutes % 60 >= 30 ? "½" : "")h"
+    }
+
     static func clock(_ date: Date) -> String {
         date.formatted(date: .omitted, time: .shortened)
     }

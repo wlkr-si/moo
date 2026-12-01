@@ -76,6 +76,7 @@ struct HomeView: View {
             switch destination {
             case .history: HistoryView()
             case .appIcon: IconPicker()
+            case .timer: TimerView()
             case .lockScreen: LockScreenHelpView()
             case .settings: SettingsView()
             case .about: AboutView()

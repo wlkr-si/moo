@@ -3,7 +3,7 @@ import UIKit
 
 /// Where a menu card leads, when it opens as a sheet.
 enum MenuDestination: String, Identifiable {
-    case history, appIcon, lockScreen, settings, about
+    case history, appIcon, timer, lockScreen, settings, about
     var id: String { rawValue }
 }
 
@@ -18,6 +18,8 @@ struct MenuView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var shown = false
     @State private var taps = 0
+    @AppStorage(TimerSettings.Key.reminderEnabled, store: TimerSettings.store) private var reminderOn = false
+    @AppStorage(TimerSettings.Key.reminderMinutes, store: TimerSettings.store) private var reminderMinutes = 180
 
     private var today: [Feeding] {
         store.feedings.filter { Calendar.current.isDateInToday($0.date) }
@@ -42,9 +44,12 @@ struct MenuView: View {
                     }
                 }
                 .frame(height: 284)
-                lockCard
-                    .frame(height: 108)
-                    .pop(4, shown, reduceMotion)
+                HStack(spacing: 12) {
+                    timerCard
+                    lockCard
+                }
+                .frame(height: 150)
+                .pop(4, shown, reduceMotion)
                 HStack(spacing: 12) {
                     settingsCard
                     aboutCard
@@ -210,19 +215,51 @@ struct MenuView: View {
         .rotationEffect(.degrees(-1))
     }
 
-    private var lockCard: some View {
-        Button { tap(); open(.lockScreen) } label: {
-            HStack(spacing: 16) {
-                LockPreview(compact: true)
-                    .frame(width: 150, height: 76)
-                Text("Lock Screen")
-                    .font(.title3.weight(.heavy))
-                    .foregroundStyle(Palette.text)
+    private var timerStatus: String {
+        guard reminderOn else { return "Off" }
+        let settings = TimerSettings(reminderEnabled: true, reminderMinutes: reminderMinutes)
+        if let date = FeedReminder.fireDate(after: store.last, settings: settings, now: store.now) {
+            return "Nudge at \(MooTime.clock(date))"
+        }
+        return "Every \(MooTime.intervalShort(minutes: reminderMinutes))"
+    }
+
+    private var timerCard: some View {
+        Button { tap(); open(.timer) } label: {
+            VStack(alignment: .leading, spacing: 2) {
+                Image(systemName: reminderOn ? "bell.badge.fill" : "timer")
+                    .font(.system(size: 30, weight: .semibold))
+                    .symbolRenderingMode(.hierarchical)
+                    .padding(.bottom, 6)
                 Spacer(minLength: 0)
+                Text("Timer")
+                    .font(.headline.weight(.heavy))
+                Text(timerStatus)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Palette.quiet)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             }
+            .foregroundStyle(Palette.text)
             .padding(16)
         }
-        .buttonStyle(StickerStyle(tint: Palette.card, tilt: 0))
+        .buttonStyle(StickerStyle(tint: Palette.tilePeach, tilt: -1))
+        .accessibilityLabel("Timer, \(timerStatus)")
+    }
+
+    private var lockCard: some View {
+        Button { tap(); open(.lockScreen) } label: {
+            VStack(alignment: .leading, spacing: 0) {
+                LockPreview(compact: true)
+                    .frame(height: 64)
+                Spacer(minLength: 0)
+                Text("Lock Screen")
+                    .font(.headline.weight(.heavy))
+                    .foregroundStyle(Palette.text)
+            }
+            .padding(14)
+        }
+        .buttonStyle(StickerStyle(tint: Palette.card, tilt: 1))
         .accessibilityLabel("Lock Screen widget")
     }
 

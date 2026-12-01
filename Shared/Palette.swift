@@ -22,6 +22,7 @@ enum Palette {
     static let tileButter = Color("MooTileButter")
     static let tileSpots = Color("MooTileSpots")
     static let tileLilac = Color("MooTileLilac")
+    static let tilePeach = Color("MooTilePeach")
 
     /// The night light glow. Fixed colors: it is always night when it is on.
     enum NightLight {

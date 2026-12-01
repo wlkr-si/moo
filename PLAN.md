@@ -24,7 +24,6 @@ Design rules: [DESIGN.md](DESIGN.md). Mood board: [design/moodboard.html](design
 **Out for v1 (each slots in later without reshaping it)**
 - Feed timers, durations and Live Activities.
 - Bottles, pumping, diapers, sleep.
-- Reminders.
 - Export.
 
 ## Decisions
@@ -126,10 +125,26 @@ Proof follows HQ rules: builds plus screenshots and recordings of the real app, 
 - **Risk:** Apple sometimes pushes back on very small apps in crowded categories (guidelines 4.2 and 4.3). The widgets, controls, Siri, history editing and the small extras (night light, day ring, alternate icons) make it a real native app with its own character; if it still bounces, the answer is the review note plus a screen recording.
 - **Seller name** on the listing will be "Shane Walker" (the individual developer account).
 
+## Time features
+
+One Timer card in the menu holds everything about time. Built in this order: A now, B and C later, on the same pieces.
+
+| Piece | File | Job |
+| --- | --- | --- |
+| `Notifier` | Shared/Notifier.swift | The only code that talks to iPhone notifications: permission, scheduling, cancelling, Daisy's picture, the sound. Notes are plain values (id, date, title, body, sound). |
+| `TimerSettings` | Shared/TimerSettings.swift | Every time setting, stored in the App Group so the app, widgets, controls and Siri share it. B and C add fields here. |
+| `FeedReminder` | Shared/FeedReminder.swift | **A, the next-feed reminder.** One gentle notification a set time (2h to 4h) after the latest feed. `refresh()` cancels and reschedules; it runs after every log (`LogFeedingIntent`, so Lock Screen taps count) and on every app reload (logs, undo, edits, deletes, foreground). |
+| `TimerView` | Moo/TimerView.swift | The Timer sheet. One section per feature; A is the first. |
+
+Rules for every time feature: gentle by default (follows the silent switch, normal interruption level), off until she turns it on, never "late" or "overdue", Daisy's face on every notification.
+
+**B, feeding timer (next):** add optional `endDate` to `Feeding` (no migration; old feeds have none). `FeedingSession` starts when a side is logged and the timer is on, shows a Live Activity (ActivityKit) with Daisy, Switch and Done (App Intents), and ends on Done, on the other side, or after an hour. History shows durations. A "switch sides" nudge is one more `Notifier` note. New Timer section and a `TimerSettings` field.
+
+**C, Moo timer:** a countdown with a Live Activity. If she wants it to ring even on silent like the Clock app, use AlarmKit (iOS 26) behind the same Timer section; otherwise a `Notifier` note.
+
 ## Later, and where it goes
 
 | Feature | Change |
 | --- | --- |
 | Feed timer | Optional `endDate` on `Feeding`, a Live Activity. |
 | Bottles and pumping | Optional `kind` on `Feeding`, one more pair of buttons. |
-| Reminders | One local notification scheduled after each log. |

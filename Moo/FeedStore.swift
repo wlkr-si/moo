@@ -44,6 +44,7 @@ final class FeedStore {
     func reload() {
         feedings = FeedingLog.all()
         now = .now
+        Task { await FeedReminder.refresh() }
     }
 
     @discardableResult
