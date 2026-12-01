@@ -1,0 +1,9 @@
+# Xcode project is generated from project.yml
+*.xcodeproj/
+*.xcworkspace/
+build/
+DerivedData/
+.build/
+*.xcuserstate
+xcuserdata/
+.DS_Store

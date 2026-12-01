@@ -1,0 +1,10 @@
+<!-- Moo: Daisy alternate icon: the mascot on clover. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100"><defs><linearGradient id="u1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDE1BE"/><stop offset="1" stop-color="#A9C797"/></linearGradient></defs><rect width="100" height="100" fill="url(#u1)"/><g transform="translate(6.5 9) scale(.87)"><path d="M36 25C31 20 30 13 34 8C38 11 42 16 44 21Z" fill="#F2C45A"/><path d="M64 25C69 20 70 13 66 8C62 11 58 16 56 21Z" fill="#F2C45A"/>
+<path d="M30 40C24 33 13 32 6 37C9 47 19 52 30 49Z" fill="#2A211C"/><path d="M27.5 42C23 38.5 17 38 12.5 39.5C15 44.5 21 47 27.5 46.5Z" fill="#F0A9B4"/>
+<path d="M70 40C76 33 87 32 94 37C91 47 81 52 70 49Z" fill="#2A211C"/><path d="M72.5 42C77 38.5 83 38 87.5 39.5C85 44.5 79 47 72.5 46.5Z" fill="#F0A9B4"/>
+<rect x="27" y="19" width="46" height="66" rx="23" fill="#FFFDF8"/>
+<g transform="translate(57.5 34.5) rotate(13) scale(.215)"><path d="M50 81.5C47.6 81.5 45.4 80 43 78C32.5 69.5 19.6 59.5 18.4 44C17.5 31.8 26.2 22.6 37.4 23C43.4 23.2 47.4 26 49.4 29.8C49.9 30.8 51.3 30.8 51.8 29.8C54.2 25.6 59.2 22.4 65.6 22.8C76.8 23.5 83.6 33.4 81.4 45.6C78.9 59.8 66.6 70 57 78C54.6 80 52.4 81.5 50 81.5Z" fill="#2A211C" transform="translate(-50 -52)"/></g>
+<circle cx="40" cy="52" r="3.3" fill="#2A211C"/><circle cx="41.1" cy="50.9" r="1" fill="#fff"/><circle cx="60" cy="52" r="3.3" fill="#2A211C"/><circle cx="61.1" cy="50.9" r="1" fill="#fff"/>
+<ellipse cx="50" cy="71" rx="22.5" ry="14.5" fill="#F0A9B4"/>
+<ellipse cx="43" cy="70" rx="2.6" ry="3.7" fill="#B95A74"/><ellipse cx="57" cy="70" rx="2.6" ry="3.7" fill="#B95A74"/>
+<path d="M46 77.5Q50 80 54 77.5" fill="none" stroke="#B95A74" stroke-width="1.5" stroke-linecap="round"/></g></svg>
