@@ -1,0 +1,25 @@
+import SwiftUI
+
+/// Moo's color tokens. Values live in Shared/Assets.xcassets (Day and Night appearances); see DESIGN.md.
+enum Palette {
+    static let background = Color("MooBackground")
+    static let card = Color("MooCard")
+    static let text = Color("MooText")
+    static let quiet = Color("MooQuiet")
+    static let next = Color("MooNext")
+    static let onNext = Color("MooOnNext")
+    static let hairline = Color("MooHairline")
+    static let halo = Color("MooHalo")
+    static let butter = Color("MooButter")
+    static let blush = Color("MooBlush")
+    static let rose = Color("MooRose")
+    static let clover = Color("MooClover")
+
+    /// The night light glow. Fixed colors: it is always night when it is on.
+    enum NightLight {
+        static let center = Color(red: 0x4A / 255, green: 0x2C / 255, blue: 0x12 / 255)
+        static let middle = Color(red: 0x2A / 255, green: 0x19 / 255, blue: 0x0B / 255)
+        static let edge = Color(red: 0x0E / 255, green: 0x09 / 255, blue: 0x06 / 255)
+        static let text = Color(red: 0xD3 / 255, green: 0x9E / 255, blue: 0x55 / 255)
+    }
+}

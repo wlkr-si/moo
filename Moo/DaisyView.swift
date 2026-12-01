@@ -1,0 +1,99 @@
+import SwiftUI
+
+/// Daisy, the mascot. Awake and blinking by day; asleep at night. Tap her by day for a soft moo and a wiggle.
+struct DaisyView: View {
+    var size: CGFloat = 180
+    var interactive = true
+
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    @State private var blinking = false
+    @State private var wiggles = 0
+    @State private var moos = 0
+    @State private var taps = 0
+    @State private var nods = 0
+
+    private var asleep: Bool { scheme == .dark }
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .fill(Palette.halo)
+                .frame(width: size * 0.78, height: size * 0.78)
+            Image(asleep ? "DaisyAsleep" : (blinking ? "DaisyBlink" : "Daisy"))
+                .resizable()
+                .scaledToFit()
+                .frame(width: size, height: size)
+                .keyframeAnimator(initialValue: 0.0, trigger: wiggles) { content, angle in
+                    content.rotationEffect(.degrees(angle), anchor: .bottom)
+                } keyframes: { _ in
+                    SpringKeyframe(7, duration: 0.14, spring: .snappy)
+                    SpringKeyframe(-4, duration: 0.14, spring: .snappy)
+                    SpringKeyframe(0, duration: 0.3, spring: .bouncy)
+                }
+                .keyframeAnimator(initialValue: 1.0, trigger: nods) { content, scale in
+                    content.scaleEffect(scale, anchor: .bottom)
+                } keyframes: { _ in
+                    CubicKeyframe(0.96, duration: 0.25)
+                    CubicKeyframe(1.0, duration: 0.45)
+                }
+        }
+        .frame(width: size, height: size)
+        .overlay(alignment: .topTrailing) {
+            Text("moo.")
+                .font(.body)
+                .fontDesign(.serif)
+                .italic()
+                .foregroundStyle(Palette.quiet)
+                .keyframeAnimator(initialValue: MooFloat(), trigger: moos) { content, value in
+                    content.opacity(value.opacity).offset(y: value.y)
+                } keyframes: { _ in
+                    KeyframeTrack(\.opacity) {
+                        CubicKeyframe(1, duration: 0.2)
+                        CubicKeyframe(1, duration: 0.6)
+                        CubicKeyframe(0, duration: 0.5)
+                    }
+                    KeyframeTrack(\.y) {
+                        CubicKeyframe(reduceMotion ? 0 : -28, duration: 1.3)
+                    }
+                }
+                .offset(x: -size * 0.02, y: size * 0.12)
+                .accessibilityHidden(true)
+        }
+        .contentShape(Circle())
+        .onTapGesture { if interactive { tap() } }
+        .sensoryFeedback(.impact(flexibility: .soft), trigger: taps)
+        .task(id: asleep) { await blinkLoop() }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Daisy")
+        .accessibilityAddTraits(interactive ? .isButton : [])
+    }
+
+    private func tap() {
+        taps += 1
+        if asleep {
+            nods += 1
+            return
+        }
+        MooSound.play()
+        moos += 1
+        if !reduceMotion { wiggles += 1 }
+    }
+
+    private func blinkLoop() async {
+        guard !asleep else { return }
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .seconds(Double.random(in: 4...7)))
+            guard !Task.isCancelled else { return }
+            blinking = true
+            try? await Task.sleep(for: .milliseconds(140))
+            blinking = false
+        }
+    }
+}
+
+private struct MooFloat {
+    var opacity: Double = 0
+    var y: Double = 0
+}

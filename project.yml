@@ -1,0 +1,87 @@
+name: Moo
+options:
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  base:
+    TARGETED_DEVICE_FAMILY: 1
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    DEVELOPMENT_TEAM: QP9SJRTA44
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+targets:
+  Moo:
+    type: application
+    platform: iOS
+    attributes:
+      SystemCapabilities:
+        com.apple.ApplicationGroups.iOS:
+          enabled: 1
+    sources:
+      - Moo
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: si.wlkr.moo
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: AppIcon-Daisy AppIcon-Butter
+        ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: YES
+    info:
+      path: Moo.xcodeproj/Generated/Moo-Info.plist
+      properties:
+        CFBundleDisplayName: Moo
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleURLTypes:
+          - CFBundleURLName: si.wlkr.moo
+            CFBundleURLSchemes: [moo]
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen:
+          UIColorName: MooBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    entitlements:
+      path: Moo.xcodeproj/Generated/Moo.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.si.wlkr.moo
+    dependencies:
+      - target: MooWidgets
+        embed: true
+
+  MooWidgets:
+    type: app-extension
+    platform: iOS
+    attributes:
+      SystemCapabilities:
+        com.apple.ApplicationGroups.iOS:
+          enabled: 1
+    sources:
+      - MooWidgets
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: si.wlkr.moo.widgets
+        APPLICATION_EXTENSION_API_ONLY: YES
+    info:
+      path: Moo.xcodeproj/Generated/MooWidgets-Info.plist
+      properties:
+        CFBundleDisplayName: Moo
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Moo.xcodeproj/Generated/MooWidgets.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.si.wlkr.moo
+
+schemes:
+  Moo:
+    build:
+      targets:
+        Moo: all

@@ -1,0 +1,37 @@
+# App Store listing
+
+| Field | Value |
+| --- | --- |
+| Name | Moo: Baby Tracker |
+| Subtitle | Which side next, at a glance |
+| Category | Health and Fitness |
+| Price | Free, no in-app purchases |
+| Age rating | 4+ |
+| Privacy | Data Not Collected |
+| Support URL | https://moo.wlkr.si |
+| Privacy policy URL | https://moo.wlkr.si/privacy |
+| Keywords | breastfeeding,nursing,feeding,side,left,right,newborn,baby,log,widget,lock screen,mom,timer |
+
+## Promotional text
+
+Which side next? Moo knows.
+
+## Description
+
+Moo remembers which side you fed on last, so you don't have to.
+
+Tap Left or Right on your Lock Screen when a feed starts. Moo shows which side is next and how long it has been, right on your Lock Screen, your Home Screen and in StandBy on the nightstand.
+
+• One tap from the Lock Screen, the Home Screen, Control Center, the Action Button or Siri ("Moo left").
+• The next side is always the filled one. The time since the last feed is always there.
+• History keeps every feed, with a little day ring that shows your rhythm.
+• A night light for dark nurseries.
+• Made for 3 AM: warm darks, big buttons, and no sound unless you ask Daisy for a moo.
+
+No account. No ads. No bull. Everything stays on your phone.
+
+Free and open source.
+
+## Review notes
+
+Moo's main feature is its Lock Screen widget. To try it: long-press the Lock Screen, tap Customize, choose the Lock Screen, tap the widget area and add Moo, then tap Left or Right to log a feed. Moo also has Home Screen widgets, Control Center controls and Siri phrases ("Moo left", "Moo right"). There is no account or sign-in, and no data leaves the device.
