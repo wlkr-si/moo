@@ -5,7 +5,7 @@ SIM_TYPE := com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro
 BUNDLE_ID := si.wlkr.moo
 export DEVICE
 
-.PHONY: project sim device clean
+.PHONY: project sim device upload clean
 
 project:
 	xcodegen generate
@@ -38,6 +38,14 @@ device: project
 		-destination "platform=iOS,id=$$device" -derivedDataPath build/device \
 		-allowProvisioningUpdates build; \
 	xcrun devicectl device install app --device "$$device" build/device/Build/Products/Debug-iphoneos/Moo.app
+
+upload: project
+	@set -euo pipefail; \
+	rm -rf build/Moo.xcarchive build/export; \
+	xcodebuild -quiet -project Moo.xcodeproj -scheme Moo -configuration Release \
+		-destination generic/platform=iOS -archivePath build/Moo.xcarchive -allowProvisioningUpdates archive; \
+	xcodebuild -exportArchive -archivePath build/Moo.xcarchive -exportOptionsPlist release/ExportOptions.plist \
+		-exportPath build/export -allowProvisioningUpdates
 
 clean:
 	rm -rf build
