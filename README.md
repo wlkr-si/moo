@@ -5,7 +5,7 @@
 
 Which side next? A small, free, open-source breastfeeding side tracker for iPhone, built Lock Screen first.
 
-Tap Left or Right on the Lock Screen when a feed starts. Moo shows which side is next and how long it has been. No account, no ads, no data leaves the phone.
+Tap Left or Right on the Lock Screen when a feed starts. Moo shows which side is next and how long it has been. No account, no ads, no data leaves the phone. Set feed times in the Dinner bell and it rings like an alarm until you stop it.
 
 - Plan and architecture: [PLAN.md](PLAN.md)
 - Design rules: [DESIGN.md](DESIGN.md), mood board in [design/](design/)

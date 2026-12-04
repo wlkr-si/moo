@@ -10,7 +10,7 @@
 | Privacy | Data Not Collected |
 | Support URL | https://moo.wlkr.si |
 | Privacy policy URL | https://moo.wlkr.si/privacy |
-| Keywords | breastfeeding,nursing,feeding,side,left,right,newborn,baby,log,widget,lock screen,mom,timer |
+| Keywords | breastfeeding,nursing,feeding,side,left,right,newborn,baby,log,widget,lock screen,mom,alarm |
 
 ## Promotional text
 
@@ -25,8 +25,9 @@ Tap Left or Right on your Lock Screen when a feed starts. Moo shows the side you
 • One tap from the Lock Screen, the Home Screen, Control Center, the Action Button or Siri ("Moo left").
 • The side you fed on last is always the filled one, so you know to switch. The time since is always there.
 • History keeps every feed, with a little day ring that shows your rhythm.
+• A Dinner bell for the feed times you set. Each one rings like an alarm, even on silent, until you stop it.
 • A night light for dark nurseries.
-• Made for 3 AM: warm darks, big buttons, and no sound unless you ask Daisy for a moo.
+• Made for 3 AM: warm darks, big buttons, and no sound unless you ask for it. Daisy moos only when you tap her, and the Dinner bell rings only at the times you set.
 
 No account. No ads. No bull. Everything stays on your phone.
 
@@ -35,3 +36,5 @@ Free and open source.
 ## Review notes
 
 Moo's main feature is its Lock Screen widget. To try it: long-press the Lock Screen, tap Customize, choose the Lock Screen, tap the widget area and add Moo, then tap Left or Right to log a feed. Moo also has Home Screen widgets, Control Center controls and Siri phrases ("Moo left", "Moo right"). There is no account or sign-in, and no data leaves the device.
+
+To try the Dinner bell: tap the menu button, then Dinner bell. Add a time, or tap Try it to hear the real bell a few seconds later. The first time a bell is added, iOS asks to let Moo set alarms; allow it so bells can ring. The sheet offers Open Settings if it was declined.
