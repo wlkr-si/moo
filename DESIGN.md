@@ -125,15 +125,16 @@ Reference canvas is 402 x 874 pt (iPhone 17 Pro). 8 pt grid, 16 pt screen margin
 - Add and change: a medium sheet with an hour and minute wheel, a glass close button and a glass checkmark. A new time starts three hours after the bell she added or changed last. Changing adds a quiet Delete capsule in `card`.
 - No times yet: Daisy (110 pt) and "All quiet in the barn."
 - If she says no to alarms: a `card` line "Alarms are off for Moo." with "Open Settings". If the phone holds too many alarms: a quiet footnote under the list, "This iPhone holds too many alarms."
+- Under the times: a system segmented choice, Sound or Vibrate, for every bell. Sound is the default. Try it uses the choice.
 - Bells repeat every day, nights included, and ring whether or not she logged a feed. Logging never moves them. One sound, no names, no presets, no countdowns.
 
 **The ringing bell** (AlarmKit draws it)
-- Title "Time to feed". Stop, and one more button, "10 more minutes", which rings again ten minutes later. The dinner bell sound rings until she stops it, even on silent or in a Focus.
+- Title "Time to feed" and Stop. No snooze. On Sound, the dinner bell sound rings until she stops it, even on silent or in a Focus. On Vibrate, the phone only vibrates.
 
 **Dinner bell Live Activity** (Lock Screen and Dynamic Island)
-- Lock Screen: `background` tint. Daisy on her halo (52 pt), "Time to feed" in `.title2` heavy, and at the trailing edge a bell while it rings, or the minutes left counting down after "10 more minutes".
-- Dynamic Island: always Moo's night colors. Compact: Daisy, and the countdown (or a bell) in `butter`. Expanded: Daisy, "Time to feed", the countdown or bell. Minimal: Daisy. Keyline `butter`.
-- No buttons of its own; AlarmKit supplies Stop and "10 more minutes".
+- Lock Screen: `background` tint. Daisy on her halo (52 pt), "Time to feed" in `.title2` heavy, and a bell at the trailing edge.
+- Dynamic Island: always Moo's night colors. Compact: Daisy, and a bell in `butter`. Expanded: Daisy, "Time to feed", the bell. Minimal: Daisy. Keyline `butter`.
+- No buttons of its own; AlarmKit supplies Stop.
 
 **History sheet**
 - Large detent, system grabber, `background` color. "History" title top left.
@@ -207,7 +208,7 @@ Alternate icons, picked from the App Icon card in the menu (three tiles, the cur
 - **Night light:** a 0.6 second cross-fade in and out.
 - **Milestones:** shown once, as a medium sheet, the next time the app is open after the count is crossed (never on the Lock Screen). Hide spots drift down once and settle. One `.success` haptic. Swipe or tap to dismiss.
 - **Reduce Motion:** cross-fades only. No wiggle, no drifting spots.
-- **Sound:** none, except the moo she asks for by tapping Daisy and the Dinner bell at the times she set.
+- **Sound:** none, except the moo she asks for by tapping Daisy and the Dinner bell at the times she set. Set to Vibrate, the Dinner bell is silent too.
 
 ## Words
 

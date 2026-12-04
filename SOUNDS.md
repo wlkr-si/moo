@@ -166,7 +166,13 @@ ffmpeg -y -i dinner-bell.wav -c:a pcm_s16le Moo/Resources/dinner-bell.caf
 rm dinner-bell.wav
 ```
 
-The output is 6.6 s, 44.1 kHz, mono, 16-bit PCM: -14.0 LUFS integrated, true peak -1.5 dBTP, and nothing meaningful above 8 kHz. To check it and see it:
+`Moo/Resources/dinner-bell-quiet.caf` is ten seconds of silence, for bells set to Vibrate. The system vibrates with every alarm, so a silent sound leaves only the vibration:
+
+```sh
+ffmpeg -y -f lavfi -i anullsrc=r=8000:cl=mono -t 10 -c:a pcm_s16le Moo/Resources/dinner-bell-quiet.caf
+```
+
+The bell's output is 6.6 s, 44.1 kHz, mono, 16-bit PCM: -14.0 LUFS integrated, true peak -1.5 dBTP, and nothing meaningful above 8 kHz. To check it and see it:
 
 ```sh
 ffmpeg -i Moo/Resources/dinner-bell.caf -filter_complex ebur128=peak=true -f null -

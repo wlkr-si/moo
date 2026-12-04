@@ -10,7 +10,7 @@ What comes next and when: [ROADMAP.md](ROADMAP.md). Design rules: [DESIGN.md](DE
 - Log a feed as Left or Right with one tap from: the Lock Screen widget, the Home Screen and StandBy widget, two controls (Lock Screen corners, Control Center, Action Button) and Siri ("Moo left", "Moo right").
 - See the side she fed on last (filled, like a selected switch) and the time since on the Lock Screen (rectangular, circular and inline widgets), the Home Screen and in the app.
 - History: a list grouped by day. Swipe to delete. Tap to change the side or the time.
-- **Dinner bell:** feed times she sets, each one a daily alarm with a dinner bell sound, even on silent, until she stops it. See Dinner bell below.
+- **Dinner bell:** feed times she sets, each one a daily alarm until she stops it. She picks Sound (a dinner bell, even on silent) or Vibrate. See Dinner bell below.
 - Light and dark, Dynamic Type, VoiceOver labels.
 
 **Small extras (quiet, never on the main screen's first glance)**
@@ -139,15 +139,16 @@ The menu's Dinner bell card holds the feed times she adds by hand, like Clock al
 | Piece | File | Job |
 | --- | --- | --- |
 | `Bell` | Shared/Bell.swift | One feed time: hour, minute, on or off. Its `id` is also its AlarmKit alarm id. `BellMetadata` is the alarm's metadata type, shared by the app and the widget extension. |
-| `DinnerBell` | Moo/DinnerBell.swift | The only code that writes bells and talks to AlarmKit. Keeps the times in UserDefaults (`bell.times`) and the main switch (`bell.on`), asks for alarm permission, and keeps the alarms in step with the list on launch and on every foreground. Only the app schedules bells, never the widgets, controls or Siri. |
-| `DinnerBellView` | Moo/DinnerBellView.swift | The Dinner bell sheet: the list of times, the main switch, Try it, and the permission message with Open Settings. Views only read `DinnerBell` and call its methods. |
-| `DinnerBellActivity` | MooWidgets/DinnerBellActivity.swift | The Live Activity for a bell, in the widget extension. Shown while a bell rings or is snoozed. |
-| Dinner bell sound | Moo/Resources/dinner-bell.caf | The one sound, played by the alarm. No sound picker. Made and described in SOUNDS.md. |
+| `DinnerBell` | Moo/DinnerBell.swift | The only code that writes bells and talks to AlarmKit. Keeps the times in UserDefaults (`bell.times`), the main switch (`bell.on`) and Sound or Vibrate (`bell.sound`), asks for alarm permission, and keeps the alarms in step with the list on launch and on every foreground. Only the app schedules bells, never the widgets, controls or Siri. |
+| `DinnerBellView` | Moo/DinnerBellView.swift | The Dinner bell sheet: the list of times, the main switch, Sound or Vibrate, Try it, and the permission message with Open Settings. Views only read `DinnerBell` and call its methods. |
+| `DinnerBellActivity` | MooWidgets/DinnerBellActivity.swift | The Live Activity for a bell, in the widget extension. Shown while a bell rings. |
+| Dinner bell sound | Moo/Resources/dinner-bell.caf | The one sound, played by the alarm. No sound picker. `dinner-bell-quiet.caf` beside it is silence, for bells set to Vibrate. Both are described in SOUNDS.md. |
 
 Rules for the Dinner bell:
 
 - A bell rings every day at its time until she turns it off, nights included.
-- A bell rings with the dinner bell sound until she stops it, even on silent or in a Focus (AlarmKit). The ringing screen says "Time to feed" with Stop and "10 more minutes", which rings again ten minutes later.
+- A bell keeps going until she stops it, even in a Focus (AlarmKit). The ringing screen says "Time to feed" with Stop. No snooze.
+- One choice for every bell: Sound or Vibrate. Sound rings the dinner bell even on silent. Vibrate only vibrates: the system vibrates with every alarm, so it is the same alarm with a silent sound. Changing the choice reschedules every bell.
 - Bells ring at their set times whether or not she logged a feed. Logging a feed never changes the bells.
 - When she adds a time, the picker starts three hours after the bell she added or changed most recently. Try it rings the real bell, with its real buttons, a few seconds from now.
 - No countdown timers, names, presets or pause.

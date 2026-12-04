@@ -3,17 +3,16 @@ import AlarmKit
 import SwiftUI
 import WidgetKit
 
-/// The Dinner bell on the Lock Screen and in the Dynamic Island: "Time to feed" while a bell rings,
-/// and the minutes left after "10 more minutes". AlarmKit draws the buttons; this is only the look.
+/// The Dinner bell on the Lock Screen and in the Dynamic Island: "Time to feed" while a bell rings.
+/// AlarmKit draws Stop; this is only the look.
 struct DinnerBellActivity: Widget {
     var body: some WidgetConfiguration {
-        ActivityConfiguration(for: AlarmAttributes<BellMetadata>.self) { context in
-            BellLockScreen(mode: context.state.mode)
+        ActivityConfiguration(for: AlarmAttributes<BellMetadata>.self) { _ in
+            BellLockScreen()
                 .activityBackgroundTint(Palette.background)
                 .activitySystemActionForegroundColor(Palette.text)
-        } dynamicIsland: { context in
-            let mode = context.state.mode
-            return DynamicIsland {
+        } dynamicIsland: { _ in
+            DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
                     BellDaisy(size: 46).night()
                 }
@@ -27,14 +26,14 @@ struct DinnerBellActivity: Widget {
                         .night()
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    BellStatus(mode: mode, font: .title3.weight(.heavy), color: Palette.butter)
+                    BellStatus(font: .title3.weight(.heavy), color: Palette.butter)
                         .frame(maxHeight: .infinity)
                         .night()
                 }
             } compactLeading: {
                 BellDaisy(size: 24).night()
             } compactTrailing: {
-                BellStatus(mode: mode, font: .subheadline.weight(.bold), color: Palette.butter).night()
+                BellStatus(font: .subheadline.weight(.bold), color: Palette.butter).night()
             } minimal: {
                 BellDaisy(size: 24).night()
             }
@@ -43,10 +42,8 @@ struct DinnerBellActivity: Widget {
     }
 }
 
-/// The Lock Screen banner: Daisy on her halo, "Time to feed", and the countdown while it is snoozed.
+/// The Lock Screen banner: Daisy on her halo, "Time to feed" and a bell.
 private struct BellLockScreen: View {
-    let mode: AlarmPresentationState.Mode
-
     var body: some View {
         HStack(spacing: 14) {
             BellDaisy(size: 52)
@@ -55,7 +52,7 @@ private struct BellLockScreen: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
             Spacer(minLength: 8)
-            BellStatus(mode: mode, font: .title2.weight(.heavy), color: Palette.text)
+            BellStatus(font: .title2.weight(.heavy), color: Palette.text)
         }
         .fontDesign(.rounded)
         .padding(.horizontal, 18)
@@ -78,28 +75,16 @@ private struct BellDaisy: View {
     }
 }
 
-/// A bell while it rings; the time left, counting down, while it waits ten more minutes.
+/// The bell beside "Time to feed".
 private struct BellStatus: View {
-    let mode: AlarmPresentationState.Mode
     let font: Font
     let color: Color
 
     var body: some View {
-        Group {
-            switch mode {
-            case .countdown(let countdown):
-                Text(timerInterval: min(countdown.startDate, countdown.fireDate)...countdown.fireDate, countsDown: true)
-                    .monospacedDigit()
-                    .multilineTextAlignment(.trailing)
-                    .frame(maxWidth: 96, alignment: .trailing)
-            default:
-                Image(systemName: "bell.fill")
-                    .accessibilityHidden(true)
-            }
-        }
-        .font(font)
-        .fontDesign(.rounded)
-        .foregroundStyle(color)
+        Image(systemName: "bell.fill")
+            .font(font)
+            .foregroundStyle(color)
+            .accessibilityHidden(true)
     }
 }
 

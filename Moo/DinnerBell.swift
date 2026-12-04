@@ -12,12 +12,16 @@ final class DinnerBell {
 
     private(set) var bells: [Bell]
     private(set) var isOn: Bool
+    /// Off means a bell only vibrates.
+    private(set) var sound: Bool
     private(set) var permission = Permission.notAsked
     private(set) var tooMany = false
 
     private static let timesKey = "bell.times"
     private static let mainSwitchKey = "bell.on"
     private static let recentKey = "bell.recent"
+    private static let soundKey = "bell.sound"
+    private static let scheduledAsKey = "bell.scheduledAs"
     private static let previewID = UUID(uuid: (
         0xD1, 0xBB, 0x80, 0xE0, 0xE9, 0x98, 0x49, 0xDF, 0xBD, 0x1B, 0xDA, 0xFA, 0xA5, 0x56, 0xE5, 0xE4
     ))
@@ -46,6 +50,7 @@ final class DinnerBell {
         }
         bells = saved.sorted { $0.minuteOfDay < $1.minuteOfDay }
         isOn = defaults.object(forKey: Self.mainSwitchKey) as? Bool ?? true
+        sound = defaults.object(forKey: Self.soundKey) as? Bool ?? true
         recentIDs = (defaults.stringArray(forKey: Self.recentKey) ?? []).compactMap(UUID.init(uuidString:))
         updatePermission()
     }
@@ -95,7 +100,7 @@ final class DinnerBell {
 
         var touched = id
         if let match = bells.firstIndex(where: { $0.id != id && $0.hour == hour && $0.minute == minute }) {
-            // Keep the alarm already at this time, including any ring or snooze in progress.
+            // Keep the alarm already at this time, including a ring in progress.
             bells[match].isOn = bells[match].isOn || bells[index].isOn
             touched = bells[match].id
             bells.remove(at: index)
@@ -126,7 +131,14 @@ final class DinnerBell {
         await sync(requestPermission: on)
     }
 
-    /// Schedules a sample with the same system alert, sound and snooze as a daily bell.
+    /// Rings or only vibrates, for every bell. A silent phone still rings while this is on.
+    func setSound(_ on: Bool) async {
+        sound = on
+        defaults.set(on, forKey: Self.soundKey)
+        await sync()
+    }
+
+    /// Schedules a sample with the same system alert and sound as a daily bell.
     func tryIt() async {
         await sync(requestPermission: true, preview: true)
     }
@@ -214,6 +226,9 @@ final class DinnerBell {
         }
 
         let enabled = isOn ? bells.filter(\.isOn) : []
+        // An alarm keeps the sound and buttons it was scheduled with, so a new style replaces them all.
+        let style = sound ? "ring" : "vibrate"
+        let restyle = defaults.string(forKey: Self.scheduledAsKey) != style
         let schedules = Dictionary(uniqueKeysWithValues: enabled.map { bell in
             (bell.id, Alarm.Schedule.Relative(
                 time: .init(hour: bell.hour, minute: bell.minute),
@@ -225,7 +240,8 @@ final class DinnerBell {
 
         // Cancel removed and changed alarms before scheduling, so they free their slots.
         for alarm in alarms where alarm.id != Self.previewID {
-            if let expected = schedules[alarm.id],
+            if !restyle,
+               let expected = schedules[alarm.id],
                case .relative(let actual) = alarm.schedule,
                actual.time == expected.time,
                case .weekly(let weekdays) = actual.repeats,
@@ -242,7 +258,7 @@ final class DinnerBell {
                 needsPreview = needsPreview || preview
                 return
             }
-            if let schedule = schedules[bell.id], !(await scheduleAlarm(bell.id, at: .relative(schedule))) {
+            if let schedule = schedules[bell.id], !(await scheduleAlarm(bell.id, at: .relative(schedule), sound: sound)) {
                 succeeded = false
             }
         }
@@ -251,7 +267,7 @@ final class DinnerBell {
             let alreadyScheduled = alarms.contains { $0.id == Self.previewID }
             if !alreadyScheduled || cancel(Self.previewID) {
                 let date = Date.now.addingTimeInterval(5)
-                if !(await scheduleAlarm(Self.previewID, at: .fixed(date))) {
+                if !(await scheduleAlarm(Self.previewID, at: .fixed(date), sound: sound)) {
                     succeeded = false
                 }
             } else {
@@ -259,7 +275,10 @@ final class DinnerBell {
             }
         }
 
-        if succeeded { tooMany = false }
+        if succeeded {
+            tooMany = false
+            if !needsSync { defaults.set(style, forKey: Self.scheduledAsKey) }
+        }
     }
 
     private func cancel(_ id: Alarm.ID) -> Bool {
@@ -272,24 +291,16 @@ final class DinnerBell {
         }
     }
 
-    private func scheduleAlarm(_ id: Alarm.ID, at schedule: Alarm.Schedule) async -> Bool {
-        let presentation = AlarmPresentation(
-            alert: .init(
-                title: "Time to feed",
-                secondaryButton: .init(text: "10 more minutes", textColor: .black, systemImageName: "bell.fill"),
-                secondaryButtonBehavior: .countdown
-            ),
-            countdown: .init(title: "Dinner bell")
-        )
+    /// The system vibrates with every alarm, so a bell that only vibrates is one with a silent sound.
+    private func scheduleAlarm(_ id: Alarm.ID, at schedule: Alarm.Schedule, sound: Bool) async -> Bool {
         let configuration = AlarmManager.AlarmConfiguration(
-            countdownDuration: .init(preAlert: nil, postAlert: 600),
             schedule: schedule,
             attributes: AlarmAttributes(
-                presentation: presentation,
+                presentation: AlarmPresentation(alert: .init(title: "Time to feed")),
                 metadata: BellMetadata(),
                 tintColor: Color(red: 214.0 / 255, green: 166.0 / 255, blue: 81.0 / 255)
             ),
-            sound: .named("dinner-bell.caf")
+            sound: .named(sound ? "dinner-bell.caf" : "dinner-bell-quiet.caf")
         )
         do {
             _ = try await AlarmManager.shared.schedule(id: id, configuration: configuration)

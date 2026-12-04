@@ -2,7 +2,8 @@ import SwiftUI
 import UIKit
 
 /// The Dinner bell: her feed times, like the Clock app's alarms. Each time has its own switch and the
-/// title's switch silences them all. Tap a time to change it, swipe to delete. Only reads DinnerBell.
+/// title's switch silences them all. Tap a time to change it, swipe to delete. Under the times she picks
+/// Sound or Vibrate for every bell. Only reads DinnerBell.
 struct DinnerBellView: View {
     @Environment(DinnerBell.self) private var bell
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -83,8 +84,20 @@ struct DinnerBellView: View {
                     Text("This iPhone holds too many alarms.").styled(.footnote.weight(.semibold), Palette.quiet)
                 }
             }
+            Section {
+                segmentedPicker(
+                    "Alert",
+                    selection: Binding(get: { bell.sound }, set: { on in Task { await bell.setSound(on) } }),
+                    options: [true, false], id: \.self
+                ) {
+                    Text($0 ? "Sound" : "Vibrate").tag($0)
+                }
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+            }
         }
         .listStyle(.insetGrouped)
+        .listSectionSpacing(14)
         .scrollContentBackground(.hidden)
         .listRowSeparatorTint(Palette.hairline)
         .contentMargins(.top, 12, for: .scrollContent)
