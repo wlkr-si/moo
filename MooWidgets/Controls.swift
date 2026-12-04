@@ -12,25 +12,20 @@ private struct LastSideProvider: ControlValueProvider {
 }
 
 struct LogLeftControl: ControlWidget {
-    var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: "si.wlkr.moo.log-left", provider: LastSideProvider(side: .left)) { isLast in
-            ControlWidgetButton(action: LogFeedingIntent(side: .left)) {
-                Label("Left", systemImage: isLast ? "l.circle.fill" : "l.circle")
-            }
-        }
-        .displayName("Left")
-        .description("Log a feed on the left side.")
-    }
+    var body: some ControlWidgetConfiguration { logControl(.left) }
 }
 
 struct LogRightControl: ControlWidget {
-    var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: "si.wlkr.moo.log-right", provider: LastSideProvider(side: .right)) { isLast in
-            ControlWidgetButton(action: LogFeedingIntent(side: .right)) {
-                Label("Right", systemImage: isLast ? "r.circle.fill" : "r.circle")
-            }
+    var body: some ControlWidgetConfiguration { logControl(.right) }
+}
+
+@MainActor
+private func logControl(_ side: Side) -> some ControlWidgetConfiguration {
+    StaticControlConfiguration(kind: "si.wlkr.moo.log-\(side.rawValue)", provider: LastSideProvider(side: side)) { isLast in
+        ControlWidgetButton(action: LogFeedingIntent(side: side)) {
+            Label(side.name, systemImage: side.circleSymbol(filled: isLast))
         }
-        .displayName("Right")
-        .description("Log a feed on the right side.")
     }
+    .displayName(side == .left ? "Left" : "Right")
+    .description(side == .left ? "Log a feed on the left side." : "Log a feed on the right side.")
 }

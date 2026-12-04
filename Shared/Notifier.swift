@@ -4,17 +4,6 @@ import UserNotifications
 /// The only code that talks to the notification system. The next-feed reminder uses it today;
 /// a feeding timer and countdowns will use the same notes later.
 enum Notifier {
-    /// One notification Moo wants to show.
-    struct Note: Sendable {
-        var id: String
-        var date: Date
-        var title: String
-        var body: String
-        var sound: ReminderSound
-        var showsDaisy = true
-        var thread = "moo"
-    }
-
     static func isAllowed() async -> Bool {
         let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
         return status == .authorized || status == .provisional || status == .ephemeral
@@ -30,19 +19,17 @@ enum Notifier {
         (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
     }
 
-    static func schedule(_ note: Note) async {
+    static func schedule(id: String, at date: Date, title: String, body: String, sound choice: ReminderSound) async {
         let content = UNMutableNotificationContent()
-        content.title = note.title
-        content.body = note.body
-        content.threadIdentifier = note.thread
+        content.title = title
+        content.body = body
+        content.threadIdentifier = "moo.reminder"
         content.interruptionLevel = .active
-        content.sound = sound(note.sound)
-        if note.showsDaisy, let attachment = daisyAttachment() {
-            content.attachments = [attachment]
-        }
-        let seconds = max(1, note.date.timeIntervalSinceNow)
+        content.sound = sound(choice)
+        if let attachment = daisyAttachment() { content.attachments = [attachment] }
+        let seconds = max(1, date.timeIntervalSinceNow)
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
-        try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: note.id, content: content, trigger: trigger))
+        try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
     }
 
     static func cancel(_ id: String) {

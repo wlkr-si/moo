@@ -6,13 +6,7 @@ enum ReminderSound: String, CaseIterable, Sendable, Identifiable {
 
     var id: String { rawValue }
 
-    var name: String {
-        switch self {
-        case .moo: "Moo"
-        case .chime: "Chime"
-        case .none: "None"
-        }
-    }
+    var name: String { rawValue.capitalized }
 }
 
 /// Settings for everything in Moo that happens later: today the next-feed reminder,
@@ -38,14 +32,11 @@ struct TimerSettings: Equatable, Sendable {
 
     static func load() -> TimerSettings {
         let store = store
-        var settings = TimerSettings()
-        settings.reminderEnabled = store.bool(forKey: Key.reminderEnabled)
-        if let minutes = store.object(forKey: Key.reminderMinutes) as? Int, reminderChoices.contains(minutes) {
-            settings.reminderMinutes = minutes
-        }
-        if let raw = store.string(forKey: Key.reminderSound), let sound = ReminderSound(rawValue: raw) {
-            settings.reminderSound = sound
-        }
-        return settings
+        let minutes = store.object(forKey: Key.reminderMinutes) as? Int ?? 180
+        return TimerSettings(
+            reminderEnabled: store.bool(forKey: Key.reminderEnabled),
+            reminderMinutes: reminderChoices.contains(minutes) ? minutes : 180,
+            reminderSound: store.string(forKey: Key.reminderSound).flatMap(ReminderSound.init(rawValue:)) ?? .moo
+        )
     }
 }

@@ -31,13 +31,10 @@ private struct HomeWidgetView: View {
             .font(.caption.bold())
             .foregroundStyle(Palette.quiet)
 
-            if let last = entry.last {
-                hero(last)
-            }
+            if let last = entry.last { hero(last) }
             Spacer(minLength: 0)
             HStack(spacing: 5) {
-                button(.left)
-                button(.right)
+                ForEach(Side.allCases, id: \.self, content: button)
             }
         }
         .fontDesign(.rounded)
@@ -54,15 +51,11 @@ private struct HomeWidgetView: View {
     private func hero(_ last: Feeding) -> some View {
         let time = MooTime.hero(since: last.date, now: entry.date)
         return HStack(alignment: .firstTextBaseline, spacing: 3) {
-            Text(time.value)
-                .font(.title.weight(.heavy))
-                .foregroundStyle(Palette.text)
+            Text(time.value).styled(.title.weight(.heavy), Palette.text)
                 .monospacedDigit()
                 .contentTransition(.numericText())
             if time.showsAgo {
-                Text("ago")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Palette.quiet)
+                Text("ago").styled(.footnote.weight(.semibold), Palette.quiet)
             }
         }
         .lineLimit(1)
@@ -76,30 +69,26 @@ private struct HomeWidgetView: View {
         let isLast = side == entry.last?.side
         let fullColor = renderingMode == .fullColor
         let shape = RoundedRectangle(cornerRadius: 19)
-        return Button(intent: LogFeedingIntent(side: side)) {
+        return widgetLogButton(side, isLast: isLast) {
             Text(side.name)
-                .font(.callout.weight(isLast ? .heavy : .bold))
-                .foregroundStyle(isLast ? Palette.onSelected : Palette.text)
-            .lineLimit(1)
-            .minimumScaleFactor(0.75)
-            .frame(maxWidth: .infinity)
-            .frame(height: 62)
-            .blendMode(isLast && !fullColor ? .destinationOut : .normal)
-            .background {
-                if isLast {
-                    shape.fill(fullColor ? Palette.selected : .primary)
-                } else {
-                    if fullColor { shape.fill(Palette.card) }
-                    shape.strokeBorder(fullColor ? Palette.hairline : .primary, lineWidth: 1.5)
+                .styled(.callout.weight(isLast ? .heavy : .bold), isLast ? Palette.onSelected : Palette.text)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+                .frame(maxWidth: .infinity)
+                .frame(height: 62)
+                .blendMode(isLast && !fullColor ? .destinationOut : .normal)
+                .background {
+                    if isLast {
+                        shape.fill(fullColor ? Palette.selected : .primary)
+                    } else {
+                        if fullColor { shape.fill(Palette.card) }
+                        shape.strokeBorder(fullColor ? Palette.hairline : .primary, lineWidth: 1.5)
+                    }
                 }
-            }
-            .compositingGroup()
-            .contentShape(shape)
-            .widgetAccentable(isLast)
+                .compositingGroup()
+                .contentShape(shape)
+                .widgetAccentable(isLast)
         }
-        .buttonStyle(.plain)
-        .invalidatableContent()
-        .accessibilityLabel(isLast ? "Log \(side.name.lowercased()) side, last used" : "Log \(side.name.lowercased()) side")
     }
 
     private var hideSpot: Path {

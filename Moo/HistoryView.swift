@@ -8,26 +8,16 @@ struct HistoryView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            if store.feedings.isEmpty {
-                empty
-            } else {
-                list
-            }
+            if store.feedings.isEmpty { empty } else { list }
         }
         .background(Palette.background.ignoresSafeArea())
-        .presentationDetents([.large])
-        .presentationDragIndicator(.visible)
-        .presentationBackground(Palette.background)
-        .sheet(item: $editing) { feeding in
-            EditFeedingView(feeding: feeding)
-        }
+        .mooSheet([.large])
+        .sheet(item: $editing, content: EditFeedingView.init(feeding:))
     }
 
     private var header: some View {
         HStack {
-            Text("History")
-                .font(.largeTitle.weight(.bold))
-                .foregroundStyle(Palette.text)
+            Text("History").styled(.largeTitle.weight(.bold), Palette.text)
             Spacer()
         }
         .padding(.horizontal, 20)
@@ -39,10 +29,7 @@ struct HistoryView: View {
         VStack(spacing: 16) {
             Spacer()
             DaisyView(size: 120, interactive: false)
-            Text("Not a single moo yet.")
-                .font(.title2)
-                .fontDesign(.serif)
-                .italic()
+            Text("Not a single moo yet.").serifItalic(.title2)
                 .foregroundStyle(Palette.text)
             Spacer()
             Spacer()
@@ -51,30 +38,32 @@ struct HistoryView: View {
     }
 
     private var list: some View {
-        List {
-            ForEach(HistoryDay.group(store.feedings)) { day in
+        let calendar = Calendar.current
+        let days = Dictionary(grouping: store.feedings) { calendar.startOfDay(for: $0.date) }
+        return List {
+            ForEach(days.keys.sorted(by: >), id: \.self) { start in
+                let feedings = days[start, default: []]
+                let title = dayTitle(start, calendar: calendar)
                 Section {
-                    ForEach(day.feedings) { feeding in
+                    ForEach(feedings) { feeding in
                         Button {
                             editing = feeding
                         } label: {
-                            HistoryRow(feeding: feeding)
+                            row(feeding)
                         }
                         .listRowBackground(Palette.card)
                     }
                     .onDelete { offsets in
                         withAnimation {
-                            for index in offsets { store.delete(id: day.feedings[index].id) }
+                            for index in offsets { store.edit(id: feedings[index].id) }
                         }
                     }
                 } header: {
                     HStack(spacing: 12) {
-                        DayRing(feedings: day.feedings)
+                        DayRing(feedings: feedings)
                             .frame(width: 56, height: 56)
-                            .accessibilityLabel("\(day.title), \(day.feedings.count) \(day.feedings.count == 1 ? "feed" : "feeds")")
-                        Text(day.title)
-                            .font(.title2.weight(.heavy))
-                            .foregroundStyle(Palette.text)
+                            .accessibilityLabel("\(title), \(feedings.count) \(feedings.count == 1 ? "feed" : "feeds")")
+                        Text(title).styled(.title2.weight(.heavy), Palette.text)
                             .accessibilityHidden(true)
                     }
                     .textCase(nil)
@@ -88,20 +77,14 @@ struct HistoryView: View {
         .listRowSeparatorTint(Palette.hairline)
         .listSectionSpacing(18)
     }
-}
 
-private struct HistoryRow: View {
-    let feeding: Feeding
-
-    var body: some View {
-        HStack(spacing: 11) {
-            Image(systemName: feeding.side == .left ? "l.circle" : "r.circle.fill")
-                .font(.title3)
-            Text(feeding.side.name)
-                .font(.body.weight(.semibold))
+    private func row(_ feeding: Feeding) -> some View {
+        let time = MooTime.clock(feeding.date)
+        return HStack(spacing: 11) {
+            Image(systemName: feeding.side.circleSymbol(filled: feeding.side == .right)).font(.title3)
+            Text(feeding.side.name).font(.body.weight(.semibold))
             Spacer()
-            Text(MooTime.clock(feeding.date))
-                .font(.body.weight(.medium))
+            Text(time).font(.body.weight(.medium))
                 .monospacedDigit()
                 .foregroundStyle(Palette.quiet)
         }
@@ -109,27 +92,12 @@ private struct HistoryRow: View {
         .frame(minHeight: 40)
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(feeding.side.name), \(MooTime.clock(feeding.date))")
+        .accessibilityLabel("\(feeding.side.name), \(time)")
     }
-}
 
-struct HistoryDay: Identifiable {
-    let start: Date
-    let feedings: [Feeding]
-    var id: Date { start }
-
-    var title: String {
-        let calendar = Calendar.current
+    private func dayTitle(_ start: Date, calendar: Calendar) -> String {
         if calendar.isDateInToday(start) { return "Today" }
         if calendar.isDateInYesterday(start) { return "Yesterday" }
         return start.formatted(.dateTime.weekday(.wide).month(.abbreviated).day())
-    }
-
-    static func group(_ feedings: [Feeding]) -> [HistoryDay] {
-        let calendar = Calendar.current
-        let byDay = Dictionary(grouping: feedings) { calendar.startOfDay(for: $0.date) }
-        return byDay
-            .map { HistoryDay(start: $0.key, feedings: $0.value.sorted { $0.date > $1.date }) }
-            .sorted { $0.start > $1.start }
     }
 }

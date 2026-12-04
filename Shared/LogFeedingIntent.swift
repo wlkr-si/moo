@@ -14,9 +14,8 @@ struct LogFeedingIntent: AppIntent {
     }
 
     func perform() async throws -> some IntentResult {
-        var previous: Feeding?
-        try FeedingLog.log(side, replacing: &previous)
-        await FeedReminder.refresh()
+        _ = try FeedingLog.log(side)
+        await FeedReminder.refresh(after: FeedingLog.last)
         return .result()
     }
 }

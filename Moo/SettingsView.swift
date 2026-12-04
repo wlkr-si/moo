@@ -7,14 +7,7 @@ enum Appearance: String, CaseIterable, Identifiable {
     static let storageKey = "moo.appearance"
 
     var id: String { rawValue }
-
-    var name: String {
-        switch self {
-        case .system: "System"
-        case .light: "Light"
-        case .dark: "Dark"
-        }
-    }
+    var name: String { rawValue.capitalized }
 
     var scheme: ColorScheme? {
         switch self {
@@ -31,34 +24,41 @@ struct SettingsView: View {
     @AppStorage(MooSound.enabledKey) private var mooSound = true
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 22) {
-            Text("Settings")
-                .font(.title2.weight(.heavy))
-                .padding(.top, 26)
+        settingsSheet("Settings", spacing: 22) {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Appearance")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Palette.quiet)
-                Picker("Appearance", selection: $appearance) {
-                    ForEach(Appearance.allCases) { option in
-                        Text(option.name).tag(option.rawValue)
-                    }
+                Text("Appearance").styled(.subheadline.weight(.semibold), Palette.quiet)
+                segmentedPicker("Appearance", selection: $appearance, options: Appearance.allCases, id: \.id) {
+                    Text($0.name).tag($0.rawValue)
                 }
-                .pickerStyle(.segmented)
             }
             Toggle(isOn: $mooSound) {
-                Text("Daisy's moo")
-                    .font(.body.weight(.semibold))
+                Text("Daisy's moo").font(.body.weight(.semibold))
             }
             .tint(Palette.selected)
             .padding(16)
             .background(Palette.card, in: .rect(cornerRadius: 20, style: .continuous))
-            Spacer(minLength: 0)
         }
-        .foregroundStyle(Palette.text)
-        .padding(.horizontal, 22)
-        .presentationDetents([.medium])
-        .presentationDragIndicator(.visible)
-        .presentationBackground(Palette.background)
     }
+}
+
+@MainActor
+func settingsSheet<Content: View>(_ title: LocalizedStringKey, spacing: CGFloat, @ViewBuilder content: () -> Content) -> some View {
+    VStack(alignment: .leading, spacing: spacing) {
+        sheetTitle(title).padding(.top, 26)
+        content()
+        Spacer(minLength: 0)
+    }
+    .foregroundStyle(Palette.text)
+    .padding(.horizontal, 22)
+    .mooSheet()
+}
+
+func segmentedPicker<Option, ID: Hashable, Tag: Hashable>(
+    _ title: LocalizedStringKey, selection: Binding<Tag>, options: [Option],
+    id: KeyPath<Option, ID>, label: @escaping (Option) -> some View
+) -> some View {
+    Picker(title, selection: selection) {
+        ForEach(options, id: id, content: label)
+    }
+    .pickerStyle(.segmented)
 }

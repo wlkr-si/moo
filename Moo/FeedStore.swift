@@ -7,30 +7,22 @@ import OSLog
 final class FeedStore {
     private(set) var feedings: [Feeding] = []
     private(set) var now = Date.now
-    private(set) var saveFailed = false
+    var saveFailed = false
+    var last: Feeding? { feedings.first }
 
     @ObservationIgnored private var changeTask: Task<Void, Never>?
     @ObservationIgnored private var clockTask: Task<Void, Never>?
-    @ObservationIgnored private var undoEntry: (feeding: Feeding, previous: Feeding?)?
 
     private static let logger = Logger(subsystem: "si.wlkr.moo", category: "FeedStore")
-
-    var last: Feeding? { feedings.first }
-    var next: Side { last?.side.other ?? .left }
 
     init() {
         let changes = FeedingLog.changes()
         reload()
         changeTask = Task { [weak self] in
-            for await _ in changes { self?.reload() }
+            for await _ in changes { self?.reload(fromNotification: true) }
         }
         clockTask = Task { [weak self] in
-            while !Task.isCancelled {
-                do {
-                    try await Task.sleep(for: .seconds(30))
-                } catch {
-                    break
-                }
+            while (try? await Task.sleep(for: .seconds(30))) != nil {
                 self?.now = .now
             }
         }
@@ -41,54 +33,36 @@ final class FeedStore {
         clockTask?.cancel()
     }
 
-    func reload() {
-        feedings = FeedingLog.all()
+    func reload(fromNotification: Bool = false) {
+        let updated = FeedingLog.all()
+        // The app already refreshed after its own write. A coalesced notification can still contain a newer feed.
+        let refreshReminder = !fromNotification || updated.first != last
+        if updated != feedings { feedings = updated }
         now = .now
-        Task { await FeedReminder.refresh() }
+        if refreshReminder { Task { await FeedReminder.refresh(after: last) } }
+    }
+
+    func log(_ side: Side) -> () -> Void {
+        guard let entry = save({ try FeedingLog.log(side) }) else { return {} }
+        return { [weak self] in
+            self?.save { try FeedingLog.undo(entry.feeding, restoring: entry.replaced) }
+        }
+    }
+
+    func edit(id: UUID, replacement: Feeding? = nil) {
+        FeedingLog.edit(id: id, replacement: replacement)
+        reload()
     }
 
     @discardableResult
-    func log(_ side: Side) -> Feeding {
-        let date = Date.now
-        var previous: Feeding?
+    private func save<Value>(_ change: () throws -> Value) -> Value? {
         defer { reload() }
         do {
-            let feeding = try FeedingLog.log(side, at: date, replacing: &previous)
-            undoEntry = (feeding, previous)
-            return feeding
+            return try change()
         } catch {
-            recordSaveFailure(error)
-            return Feeding(side: side, date: date)
+            saveFailed = true
+            Self.logger.error("Could not save the feeding log: \(error.localizedDescription, privacy: .private)")
+            return nil
         }
-    }
-
-    func undo(_ feeding: Feeding) {
-        guard let undoEntry, undoEntry.feeding == feeding else { return }
-        defer { reload() }
-        do {
-            try FeedingLog.undo(feeding, restoring: undoEntry.previous)
-            self.undoEntry = nil
-        } catch {
-            recordSaveFailure(error)
-        }
-    }
-
-    func update(_ feeding: Feeding) {
-        FeedingLog.update(feeding)
-        reload()
-    }
-
-    func delete(id: UUID) {
-        FeedingLog.delete(id: id)
-        reload()
-    }
-
-    func dismissSaveError() {
-        saveFailed = false
-    }
-
-    private func recordSaveFailure(_ error: Error) {
-        saveFailed = true
-        Self.logger.error("Could not save the feeding log: \(error.localizedDescription, privacy: .private)")
     }
 }

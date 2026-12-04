@@ -1,26 +1,30 @@
 import SwiftUI
 import UIKit
 
+enum MooIcon: String, CaseIterable {
+    case spot = "Spot", daisy = "Daisy", butter = "Butter"
+
+    var name: String { rawValue }
+    var preview: String { "Icon" + name }
+    var alternateName: String? { self == .spot ? nil : "AppIcon-" + name }
+
+    @MainActor static var current: Self {
+        allCases.first { $0.alternateName == UIApplication.shared.alternateIconName } ?? .spot
+    }
+}
+
 /// Spot, Daisy or Butter on the Home Screen.
 struct IconPicker: View {
     @State private var current = UIApplication.shared.alternateIconName
 
-    private let icons: [(name: String, key: String?, preview: String)] = [
-        ("Spot", nil, "IconSpot"),
-        ("Daisy", "AppIcon-Daisy", "IconDaisy"),
-        ("Butter", "AppIcon-Butter", "IconButter"),
-    ]
-
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text("App Icon")
-                .font(.title2.weight(.heavy))
+            sheetTitle("App Icon")
                 .foregroundStyle(Palette.text)
             HStack(spacing: 20) {
-                ForEach(icons, id: \.name) { icon in
-                    Button {
-                        choose(icon.key)
-                    } label: {
+                ForEach(MooIcon.allCases, id: \.self) { icon in
+                    let key = icon.alternateName
+                    Button(action: { choose(key) }) {
                         VStack(spacing: 8) {
                             Image(icon.preview)
                                 .resizable()
@@ -30,16 +34,14 @@ struct IconPicker: View {
                                 .padding(4)
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 19, style: .continuous)
-                                        .strokeBorder(Palette.text, lineWidth: current == icon.key ? 2.5 : 0)
+                                        .strokeBorder(Palette.text, lineWidth: current == key ? 2.5 : 0)
                                 )
-                            Text(icon.name)
-                                .font(.footnote.weight(.semibold))
-                                .foregroundStyle(Palette.text)
+                            Text(icon.name).styled(.footnote.weight(.semibold), Palette.text)
                         }
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(icon.name)
-                    .accessibilityAddTraits(current == icon.key ? .isSelected : [])
+                    .accessibilityAddTraits(current == key ? .isSelected : [])
                 }
             }
         }
@@ -61,4 +63,11 @@ struct IconPicker: View {
             }
         }
     }
+}
+
+func iconImage(_ name: String, size: CGFloat, radius: CGFloat) -> some View {
+    Image(name)
+        .resizable()
+        .frame(width: size, height: size)
+        .clipShape(.rect(cornerRadius: radius, style: .continuous))
 }

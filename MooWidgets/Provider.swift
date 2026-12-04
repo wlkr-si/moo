@@ -4,7 +4,6 @@ import WidgetKit
 struct FeedEntry: TimelineEntry {
     let date: Date
     let last: Feeding?
-    let next: Side
 }
 
 struct Provider: TimelineProvider {
@@ -21,8 +20,7 @@ struct Provider: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<FeedEntry>) -> Void) {
         let now = Date.now
         let last = FeedingLog.last
-        let next = last?.side.other ?? .left
-        var entries = [FeedEntry(date: now, last: last, next: next)]
+        var entries = [FeedEntry(date: now, last: last)]
 
         guard let last else {
             completion(Timeline(entries: entries, policy: .never))
@@ -41,7 +39,7 @@ struct Provider: TimelineProvider {
             }
             date = last.date.addingTimeInterval((floor(elapsed / step) + 1) * step)
             guard date <= end else { break }
-            entries.append(FeedEntry(date: date, last: last, next: next))
+            entries.append(FeedEntry(date: date, last: last))
         }
 
         completion(Timeline(entries: entries, policy: .after(end)))
@@ -50,6 +48,6 @@ struct Provider: TimelineProvider {
     private func sample() -> FeedEntry {
         let now = Date.now
         let last = Feeding(side: .left, date: now.addingTimeInterval(-134 * 60))
-        return FeedEntry(date: now, last: last, next: .right)
+        return FeedEntry(date: now, last: last)
     }
 }

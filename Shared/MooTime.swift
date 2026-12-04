@@ -2,13 +2,14 @@ import Foundation
 
 enum MooTime {
     static func hero(since date: Date, now: Date = .now) -> (value: String, showsAgo: Bool) {
-        (short(since: date, now: now), minutes(since: date, now: now) > 0)
+        let elapsed = minutes(since: date, now: now)
+        return (short(minutes: elapsed), elapsed > 0)
     }
 
     static func ago(since date: Date, now: Date = .now) -> String {
         let minutes = minutes(since: date, now: now)
         if minutes == 0 { return "now" }
-        if minutes < 1440 { return "\(short(since: date, now: now)) ago" }
+        if minutes < 1440 { return "\(short(minutes: minutes)) ago" }
 
         let calendar = Calendar.current
         if let yesterday = calendar.date(byAdding: .day, value: -1, to: now),
@@ -19,7 +20,10 @@ enum MooTime {
     }
 
     static func short(since date: Date, now: Date = .now) -> String {
-        let minutes = minutes(since: date, now: now)
+        short(minutes: minutes(since: date, now: now))
+    }
+
+    private static func short(minutes: Int) -> String {
         switch minutes {
         case 0: return "now"
         case 1..<60: return "\(minutes)m"
@@ -41,14 +45,16 @@ enum MooTime {
 
     /// "2 hours", "2½ hours", "3 hours".
     static func interval(minutes: Int) -> String {
-        let hours = minutes / 60
-        let half = minutes % 60 >= 30 ? "½" : ""
-        return "\(hours)\(half) \(hours == 1 && half.isEmpty ? "hour" : "hours")"
+        "\(intervalValue(minutes)) \(60..<90 ~= minutes ? "hour" : "hours")"
     }
 
     /// "2h", "2½h", "3h".
     static func intervalShort(minutes: Int) -> String {
-        "\(minutes / 60)\(minutes % 60 >= 30 ? "½" : "")h"
+        "\(intervalValue(minutes))h"
+    }
+
+    private static func intervalValue(_ minutes: Int) -> String {
+        "\(minutes / 60)\(minutes % 60 >= 30 ? "½" : "")"
     }
 
     static func clock(_ date: Date) -> String {
@@ -66,7 +72,7 @@ enum MooTime {
         formatter.allowedUnits = elapsed < 1440 ? [.hour, .minute] : [.day, .hour]
         formatter.unitsStyle = .full
         formatter.zeroFormattingBehavior = .dropAll
-        return formatter.string(from: Double(elapsed * 60)) ?? short(since: date, now: now)
+        return formatter.string(from: Double(elapsed * 60)) ?? short(minutes: elapsed)
     }
 
     private static func minutes(since date: Date, now: Date) -> Int {

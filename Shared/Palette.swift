@@ -13,8 +13,6 @@ enum Palette {
     static let halo = Color("MooHalo")
     static let butter = Color("MooButter")
     static let blush = Color("MooBlush")
-    static let rose = Color("MooRose")
-    static let clover = Color("MooClover")
 
     /// Sticker colors for the menu cards. Muted at night so nothing glares in a dark room.
     static let tileClover = Color("MooTileClover")
@@ -30,5 +28,15 @@ enum Palette {
         static let middle = Color(red: 0x2A / 255, green: 0x19 / 255, blue: 0x0B / 255)
         static let edge = Color(red: 0x0E / 255, green: 0x09 / 255, blue: 0x06 / 255)
         static let text = Color(red: 0xD3 / 255, green: 0x9E / 255, blue: 0x55 / 255)
+    }
+}
+
+extension Text {
+    func styled(_ font: Font, _ color: Color) -> Text {
+        self.font(font).foregroundStyle(color)
+    }
+
+    func serifItalic(_ font: Font) -> Text {
+        self.font(font).fontDesign(.serif).italic()
     }
 }

@@ -20,14 +20,12 @@ enum Milestone: Int, Identifiable, CaseIterable {
 
     private static let key = "moo.milestone.shown"
 
-    static func due(count: Int) -> Milestone? {
-        let shown = UserDefaults.standard.integer(forKey: key)
-        return allCases.reversed().first { count >= $0.rawValue && shown < $0.rawValue }
-    }
-
-    static func markShown(_ milestone: Milestone) {
-        let shown = UserDefaults.standard.integer(forKey: key)
-        UserDefaults.standard.set(max(shown, milestone.rawValue), forKey: key)
+    static func takeDue(count: Int) -> Milestone? {
+        let defaults = UserDefaults.standard
+        let shown = defaults.integer(forKey: key)
+        guard let due = allCases.reversed().first(where: { count >= $0.rawValue && shown < $0.rawValue }) else { return nil }
+        defaults.set(due.rawValue, forKey: key)
+        return due
     }
 }
 
@@ -44,14 +42,9 @@ struct MilestoneView: View {
             SpotConfetti(settled: settled || reduceMotion)
             VStack(spacing: 10) {
                 DaisyView(size: 120, interactive: false)
-                Text(milestone.line)
-                    .font(.title)
-                    .fontDesign(.serif)
-                    .italic()
+                Text(milestone.line).serifItalic(.title)
                     .foregroundStyle(Palette.text)
-                Text(milestone.count)
-                    .font(.title3.weight(.bold))
-                    .foregroundStyle(Palette.quiet)
+                Text(milestone.count).styled(.title3.weight(.bold), Palette.quiet)
             }
         }
         .contentShape(Rectangle())
@@ -59,9 +52,7 @@ struct MilestoneView: View {
         .presentationDetents([.medium])
         .presentationBackground(Palette.background)
         .sensoryFeedback(.success, trigger: settled)
-        .onAppear {
-            withAnimation(.easeOut(duration: 1.8)) { settled = true }
-        }
+        .onAppear { withAnimation(.easeOut(duration: 1.8)) { settled = true } }
     }
 }
 
@@ -69,26 +60,22 @@ struct MilestoneView: View {
 private struct SpotConfetti: View {
     let settled: Bool
 
-    private struct Spot {
-        let x: CGFloat, y: CGFloat, w: CGFloat, h: CGFloat, angle: Double, color: Int
-    }
-
-    private let spots: [Spot] = [
-        .init(x: 0.08, y: 0.12, w: 16, h: 12, angle: 20, color: 0), .init(x: 0.22, y: 0.62, w: 10, h: 8, angle: -10, color: 1),
-        .init(x: 0.31, y: 0.08, w: 8, h: 6, angle: 40, color: 2), .init(x: 0.12, y: 0.86, w: 20, h: 14, angle: -25, color: 2),
-        .init(x: 0.44, y: 0.9, w: 9, h: 7, angle: 5, color: 0), .init(x: 0.62, y: 0.06, w: 12, h: 9, angle: -30, color: 1),
-        .init(x: 0.78, y: 0.2, w: 18, h: 13, angle: 15, color: 2), .init(x: 0.9, y: 0.48, w: 10, h: 8, angle: -45, color: 0),
-        .init(x: 0.7, y: 0.84, w: 16, h: 12, angle: 30, color: 0), .init(x: 0.88, y: 0.9, w: 8, h: 6, angle: 0, color: 1),
-        .init(x: 0.05, y: 0.45, w: 9, h: 7, angle: 60, color: 1), .init(x: 0.95, y: 0.08, w: 7, h: 5, angle: 10, color: 2),
+    private static let spots: [(x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat, angle: Double, color: Int)] = [
+        (0.08, 0.12, 16, 12, 20, 0), (0.22, 0.62, 10, 8, -10, 1),
+        (0.31, 0.08, 8, 6, 40, 2), (0.12, 0.86, 20, 14, -25, 2),
+        (0.44, 0.9, 9, 7, 5, 0), (0.62, 0.06, 12, 9, -30, 1),
+        (0.78, 0.2, 18, 13, 15, 2), (0.9, 0.48, 10, 8, -45, 0),
+        (0.7, 0.84, 16, 12, 30, 0), (0.88, 0.9, 8, 6, 0, 1),
+        (0.05, 0.45, 9, 7, 60, 1), (0.95, 0.08, 7, 5, 10, 2),
     ]
 
     var body: some View {
         GeometryReader { geo in
-            ForEach(spots.indices, id: \.self) { index in
-                let spot = spots[index]
+            ForEach(Self.spots.indices, id: \.self) { index in
+                let spot = Self.spots[index]
                 Ellipse()
                     .fill(color(spot.color))
-                    .frame(width: spot.w, height: spot.h)
+                    .frame(width: spot.width, height: spot.height)
                     .rotationEffect(.degrees(spot.angle + (settled ? 0 : 90)))
                     .position(
                         x: spot.x * geo.size.width,

@@ -56,10 +56,7 @@ struct DaisyView: View {
         }
         .frame(width: size, height: size)
         .overlay(alignment: .topTrailing) {
-            Text("moo.")
-                .font(.body)
-                .fontDesign(.serif)
-                .italic()
+            Text("moo.").serifItalic(.body)
                 .foregroundStyle(Palette.quiet)
                 .keyframeAnimator(initialValue: MooFloat(), trigger: moos) { content, value in
                     content.opacity(value.opacity).offset(y: value.y)

@@ -9,94 +9,49 @@ enum FeedingLog {
         var feedings: [Feeding] = []
     }
 
-    private enum StorageError: Error {
-        case missingContainer, unsupportedVersion
-    }
-
-    private static let group = "group.si.wlkr.moo"
+    private enum StorageError: Error { case missingContainer, unsupportedVersion }
     private static let notification = "si.wlkr.moo.changed"
     private static let logger = Logger(subsystem: "si.wlkr.moo", category: "FeedingLog")
 
-    static func all() -> [Feeding] {
-        do {
-            let url = try fileURL()
-            var coordinationError: NSError?
-            var result: Result<Document, Error>?
-            NSFileCoordinator().coordinate(readingItemAt: url, error: &coordinationError) { coordinatedURL in
-                result = Result { try read(at: coordinatedURL) }
-            }
-            if let coordinationError { throw coordinationError }
-            return try result?.get().feedings.sorted { $0.date > $1.date } ?? []
-        } catch {
-            logger.error("Could not read feedings: \(error.localizedDescription, privacy: .private)")
-            return []
-        }
-    }
+    static func all() -> [Feeding] { readFeedings().sorted { $0.date > $1.date } }
+    static var last: Feeding? { readFeedings().max { $0.date < $1.date } }
 
-    static var last: Feeding? { all().first }
-    static var next: Side { last?.side.other ?? .left }
-    static var count: Int { all().count }
-
-    @discardableResult
-    static func log(_ side: Side, at date: Date = .now) -> Feeding {
-        var previous: Feeding?
-        do {
-            return try log(side, at: date, replacing: &previous)
-        } catch {
-            logger.error("Could not log a feeding: \(error.localizedDescription, privacy: .private)")
-            return Feeding(side: side, date: date)
-        }
-    }
-
-    @discardableResult
-    static func log(_ side: Side, at date: Date = .now, replacing previous: inout Feeding?) throws -> Feeding {
+    static func log(_ side: Side, at date: Date = .now) throws -> (feeding: Feeding, replaced: Feeding?) {
         var feeding = Feeding(side: side, date: date)
-        previous = nil
+        var replaced: Feeding?
         try write { feedings in
             if let index = feedings.indices.max(by: { feedings[$0].date < feedings[$1].date }),
                abs(date.timeIntervalSince(feedings[index].date)) <= 120 {
                 let last = feedings[index]
-                let timestamp = last.side == side ? min(last.date, date) : date
-                previous = last
-                feeding = Feeding(id: last.id, side: side, date: timestamp)
+                replaced = last
+                feeding = Feeding(id: last.id, side: side, date: last.side == side ? min(last.date, date) : date)
                 feedings[index] = feeding
             } else {
                 feedings.append(feeding)
             }
             return true
         }
-        return feeding
+        return (feeding, replaced)
     }
 
-    static func update(_ feeding: Feeding) {
+    static func edit(id: UUID, replacement: Feeding? = nil) {
         do {
-            try write { feedings in
-                guard let index = feedings.firstIndex(where: { $0.id == feeding.id }) else { return false }
-                feedings[index] = feeding
-                return true
-            }
+            try replace(matching: { $0.id == id }, with: replacement)
         } catch {
-            logger.error("Could not update a feeding: \(error.localizedDescription, privacy: .private)")
-        }
-    }
-
-    static func delete(id: UUID) {
-        do {
-            try write { feedings in
-                guard let index = feedings.firstIndex(where: { $0.id == id }) else { return false }
-                feedings.remove(at: index)
-                return true
-            }
-        } catch {
-            logger.error("Could not delete a feeding: \(error.localizedDescription, privacy: .private)")
+            let action = replacement == nil ? "delete" : "update"
+            logger.error("Could not \(action, privacy: .public) a feeding: \(error.localizedDescription, privacy: .private)")
         }
     }
 
     static func undo(_ feeding: Feeding, restoring previous: Feeding?) throws {
+        try replace(matching: { $0 == feeding }, with: previous)
+    }
+
+    private static func replace(matching: (Feeding) -> Bool, with feeding: Feeding?) throws {
         try write { feedings in
-            guard let index = feedings.firstIndex(of: feeding) else { return false }
-            if let previous {
-                feedings[index] = previous
+            guard let index = feedings.firstIndex(where: matching) else { return false }
+            if let feeding {
+                feedings[index] = feeding
             } else {
                 feedings.remove(at: index)
             }
@@ -107,25 +62,22 @@ enum FeedingLog {
     static func changes() -> AsyncStream<Void> {
         AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             var token: Int32 = 0
-            let status = notify_register_dispatch(notification, &token, .main) { _ in
-                continuation.yield()
-            }
-            guard status == NOTIFY_STATUS_OK else {
+            let status = notify_register_dispatch(notification, &token, .main) { _ in continuation.yield() }
+            if status == NOTIFY_STATUS_OK {
+                continuation.onTermination = { [token] _ in _ = notify_cancel(token) }
+            } else {
                 continuation.finish()
-                return
-            }
-            let registeredToken = token
-            continuation.onTermination = { _ in
-                _ = notify_cancel(registeredToken)
             }
         }
     }
 
-    private static func fileURL() throws -> URL {
-        guard let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) else {
-            throw StorageError.missingContainer
+    private static func readFeedings() -> [Feeding] {
+        do {
+            return try coordinate { try read(at: $0).feedings } ?? []
+        } catch {
+            logger.error("Could not read feedings: \(error.localizedDescription, privacy: .private)")
+            return []
         }
-        return container.appendingPathComponent("feedings.json", isDirectory: false)
     }
 
     private static func read(at url: URL) throws -> Document {
@@ -138,22 +90,35 @@ enum FeedingLog {
         }
     }
 
-    private static func write(_ change: (inout [Feeding]) -> Bool) throws {
-        let url = try fileURL()
-        var coordinationError: NSError?
-        var result: Result<Bool, Error>?
-        NSFileCoordinator().coordinate(writingItemAt: url, options: .forReplacing, error: &coordinationError) { coordinatedURL in
-            result = Result {
-                var document = try read(at: coordinatedURL)
-                guard change(&document.feedings) else { return false }
-                let data = try JSONEncoder().encode(document)
-                try data.write(to: coordinatedURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
-                return true
+    private static func coordinate<Value>(writing: Bool = false, _ access: (URL) throws -> Value) throws -> Value? {
+        guard let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.si.wlkr.moo") else {
+            throw StorageError.missingContainer
+        }
+        let url = container.appendingPathComponent("feedings.json", isDirectory: false)
+        let coordinator = NSFileCoordinator()
+        var error: NSError?
+        var result: Result<Value, Error>?
+        if writing {
+            coordinator.coordinate(writingItemAt: url, options: .forReplacing, error: &error) { coordinatedURL in
+                result = Result { try access(coordinatedURL) }
+            }
+        } else {
+            coordinator.coordinate(readingItemAt: url, error: &error) { coordinatedURL in
+                result = Result { try access(coordinatedURL) }
             }
         }
-        if let coordinationError { throw coordinationError }
-        guard try result?.get() == true else { return }
+        if let error { throw error }
+        return try result?.get()
+    }
 
+    private static func write(_ change: (inout [Feeding]) -> Bool) throws {
+        let wrote = try coordinate(writing: true) { url in
+            var document = try read(at: url)
+            guard change(&document.feedings) else { return false }
+            try JSONEncoder().encode(document).write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+            return true
+        }
+        guard wrote == true else { return }
         WidgetCenter.shared.reloadAllTimelines()
         ControlCenter.shared.reloadAllControls()
         _ = notify_post(notification)

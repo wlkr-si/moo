@@ -26,8 +26,7 @@ struct TimerView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text("Timer")
-                    .font(.title2.weight(.heavy))
+                sheetTitle("Timer")
                     .padding(.top, 26)
                 reminder
             }
@@ -35,9 +34,7 @@ struct TimerView: View {
             .padding(.bottom, 24)
         }
         .foregroundStyle(Palette.text)
-        .presentationDetents([.medium, .large])
-        .presentationDragIndicator(.visible)
-        .presentationBackground(Palette.background)
+        .mooSheet([.medium, .large])
         .sensoryFeedback(.success, trigger: tries)
         .task { denied = await Notifier.isDenied() }
         .onChange(of: enabled) { _, on in
@@ -46,11 +43,11 @@ struct TimerView: View {
                     enabled = false
                     denied = true
                 }
-                await FeedReminder.refresh()
+                await FeedReminder.refresh(after: FeedingLog.last)
             }
         }
-        .onChange(of: minutes) { _, _ in Task { await FeedReminder.refresh() } }
-        .onChange(of: sound) { _, _ in Task { await FeedReminder.refresh() } }
+        .onChange(of: minutes) { _, _ in Task { await FeedReminder.refresh(after: FeedingLog.last) } }
+        .onChange(of: sound) { _, _ in Task { await FeedReminder.refresh(after: FeedingLog.last) } }
     }
 
     private var reminder: some View {
@@ -63,12 +60,9 @@ struct TimerView: View {
                     .accessibilityHidden(true)
                 Toggle(isOn: $enabled) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Next-feed reminder")
-                            .font(.body.weight(.semibold))
+                        Text("Next-feed reminder").font(.body.weight(.semibold))
                         if let status {
-                            Text(status)
-                                .font(.subheadline)
-                                .foregroundStyle(Palette.quiet)
+                            Text(status).styled(.subheadline, Palette.quiet)
                                 .contentTransition(.numericText())
                         }
                     }
@@ -77,27 +71,20 @@ struct TimerView: View {
             }
             if enabled {
                 field("After") {
-                    Picker("After", selection: $minutes) {
-                        ForEach(TimerSettings.reminderChoices, id: \.self) { choice in
-                            Text(MooTime.intervalShort(minutes: choice)).tag(choice)
-                        }
+                    segmentedPicker("After", selection: $minutes, options: TimerSettings.reminderChoices, id: \.self) {
+                        Text(MooTime.intervalShort(minutes: $0)).tag($0)
                     }
-                    .pickerStyle(.segmented)
                 }
                 field("Sound") {
-                    Picker("Sound", selection: $sound) {
-                        ForEach(ReminderSound.allCases) { choice in
-                            Text(choice.name).tag(choice.rawValue)
-                        }
+                    segmentedPicker("Sound", selection: $sound, options: ReminderSound.allCases, id: \.id) {
+                        Text($0.name).tag($0.rawValue)
                     }
-                    .pickerStyle(.segmented)
                 }
                 Button {
                     tries += 1
                     Task { await FeedReminder.sendTest() }
                 } label: {
-                    Label("Try it", systemImage: "bell.badge.fill")
-                        .font(.subheadline.weight(.bold))
+                    Label("Try it", systemImage: "bell.badge.fill").font(.subheadline.weight(.bold))
                         .padding(.horizontal, 16)
                         .frame(height: 40)
                         .background(Palette.tilePeach, in: .capsule)
@@ -106,9 +93,7 @@ struct TimerView: View {
             }
             if denied {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Notifications are off for Moo.")
-                        .font(.subheadline)
-                        .foregroundStyle(Palette.quiet)
+                    Text("Notifications are off for Moo.").styled(.subheadline, Palette.quiet)
                     Button("Open Settings") {
                         if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
                             UIApplication.shared.open(url)
@@ -126,9 +111,7 @@ struct TimerView: View {
 
     private func field<Content: View>(_ title: String, @ViewBuilder _ content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Palette.quiet)
+            Text(title).styled(.subheadline.weight(.semibold), Palette.quiet)
             content()
         }
     }

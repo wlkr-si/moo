@@ -131,7 +131,7 @@ One Timer card in the menu holds everything about time. Built in this order: A n
 
 | Piece | File | Job |
 | --- | --- | --- |
-| `Notifier` | Shared/Notifier.swift | The only code that talks to iPhone notifications: permission, scheduling, cancelling, Daisy's picture, the sound. Notes are plain values (id, date, title, body, sound). |
+| `Notifier` | Shared/Notifier.swift | The only code that talks to iPhone notifications: permission, scheduling, cancelling, Daisy's picture, the sound. Scheduling takes the notification's id, date, title, body, and sound. |
 | `TimerSettings` | Shared/TimerSettings.swift | Every time setting, stored in the App Group so the app, widgets, controls and Siri share it. B and C add fields here. |
 | `FeedReminder` | Shared/FeedReminder.swift | **A, the next-feed reminder.** One gentle notification a set time (2h to 4h) after the latest feed. `refresh()` cancels and reschedules; it runs after every log (`LogFeedingIntent`, so Lock Screen taps count) and on every app reload (logs, undo, edits, deletes, foreground). |
 | `TimerView` | Moo/TimerView.swift | The Timer sheet. One section per feature; A is the first. |

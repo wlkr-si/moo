@@ -13,13 +13,9 @@ struct EditFeedingView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 20) {
-                Picker("Side", selection: $feeding.side) {
-                    ForEach(Side.allCases, id: \.self) { side in
-                        Text(side.name).tag(side)
-                    }
+                segmentedPicker("Side", selection: $feeding.side, options: Side.allCases, id: \.self) {
+                    Text($0.name).tag($0)
                 }
-                .pickerStyle(.segmented)
-
                 DatePicker("Time", selection: $feeding.date, in: ...Date.now, displayedComponents: [.date, .hourAndMinute])
                     .datePickerStyle(.wheel)
                     .labelsHidden()
@@ -35,7 +31,7 @@ struct EditFeedingView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button {
-                        store.update(feeding)
+                        store.edit(id: feeding.id, replacement: feeding)
                         dismiss()
                     } label: {
                         Image(systemName: "checkmark")

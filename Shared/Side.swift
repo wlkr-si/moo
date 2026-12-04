@@ -3,9 +3,16 @@ import AppIntents
 enum Side: String, Codable, CaseIterable, Sendable, AppEnum {
     case left, right
 
-    var other: Side { self == .left ? .right : .left }
     var name: String { self == .left ? "Left" : "Right" }
     var letter: String { self == .left ? "L" : "R" }
+
+    func circleSymbol(filled: Bool) -> String {
+        "\(letter.lowercased()).circle\(filled ? ".fill" : "")"
+    }
+
+    func logLabel(isLast: Bool) -> String {
+        isLast ? "Log \(name.lowercased()) side, last used" : "Log \(name.lowercased()) side"
+    }
 
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Side"
     static let caseDisplayRepresentations: [Side: DisplayRepresentation] = [

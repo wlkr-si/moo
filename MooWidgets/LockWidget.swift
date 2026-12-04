@@ -21,16 +21,13 @@ private struct LockWidgetView: View {
     var body: some View {
         Group {
             switch family {
-            case .accessoryCircular:
-                circular
-            case .accessoryInline:
-                inline
-            default:
-                rectangular
+            case .accessoryCircular: circular
+            case .accessoryInline: inline
+            default: rectangular
             }
         }
         .fontDesign(.rounded)
-        .containerBackground(for: .widget) { Color.clear }
+        .containerBackground(.clear, for: .widget)
     }
 
     private var rectangular: some View {
@@ -39,16 +36,13 @@ private struct LockWidgetView: View {
                 Image("moo.cow")
                     .accessibilityHidden(true)
                 if let last = entry.last {
-                    Text(last.side.name)
-                        .fontWeight(.bold)
-                    Text("· \(MooTime.ago(since: last.date, now: entry.date))")
-                        .fontWeight(.semibold)
+                    Text(last.side.name).fontWeight(.bold)
+                    Text("· \(MooTime.ago(since: last.date, now: entry.date))").fontWeight(.semibold)
                         .opacity(0.7)
                         .monospacedDigit()
                         .invalidatableContent()
                 } else {
-                    Text("Moo")
-                        .fontWeight(.bold)
+                    Text("Moo").fontWeight(.bold)
                 }
             }
             .font(.subheadline)
@@ -57,8 +51,7 @@ private struct LockWidgetView: View {
             .accessibilityElement(children: .combine)
 
             HStack(spacing: 5) {
-                rectangularButton(.left)
-                rectangularButton(.right)
+                ForEach(Side.allCases, id: \.self, content: rectangularButton)
             }
         }
         .padding(.horizontal, 1)
@@ -66,16 +59,15 @@ private struct LockWidgetView: View {
 
     private func rectangularButton(_ side: Side) -> some View {
         let isLast = side == entry.last?.side
-        return Button(intent: LogFeedingIntent(side: side)) {
+        return widgetLogButton(side, isLast: isLast) {
             ZStack {
                 if isLast {
                     Capsule().fill(.primary)
-                    Text(side.name)
-                        .blendMode(.destinationOut)
                 } else {
                     Capsule().strokeBorder(.primary, lineWidth: 1.8)
-                    Text(side.name)
                 }
+                Text(side.name)
+                    .blendMode(isLast ? .destinationOut : .normal)
             }
             .font(.headline.weight(.heavy))
             .compositingGroup()
@@ -84,17 +76,15 @@ private struct LockWidgetView: View {
             .frame(height: 46)
             .contentShape(Capsule())
         }
-        .buttonStyle(.plain)
-        .invalidatableContent()
-        .accessibilityLabel(isLast ? "Log \(side.name.lowercased()) side, last used" : "Log \(side.name.lowercased()) side")
     }
 
     private var circular: some View {
         GeometryReader { geometry in
             let diameter = min(geometry.size.width, geometry.size.height)
+            let times = entry.last.map { MooTime.circular(since: $0.date, now: entry.date) }
             HStack(spacing: 0) {
-                circularHalf(.left)
-                circularHalf(.right)
+                circularHalf(.left, times: times)
+                circularHalf(.right, times: times)
             }
             .frame(width: diameter, height: diameter)
             .clipShape(.circle)
@@ -105,14 +95,12 @@ private struct LockWidgetView: View {
         .accessibilityLabel(circularAccessibilityLabel)
     }
 
-    private func circularHalf(_ side: Side) -> some View {
+    private func circularHalf(_ side: Side, times: (top: String, bottom: String?)?) -> some View {
         let isLast = side == entry.last?.side
-        let times = entry.last.map { MooTime.circular(since: $0.date, now: entry.date) }
         return ZStack {
             if isLast {
                 Rectangle().fill(.primary)
-                Text(side.letter)
-                    .font(.system(size: 27, weight: .heavy))
+                Text(side.letter).font(.system(size: 27, weight: .heavy))
                     .blendMode(.destinationOut)
             } else {
                 Rectangle().fill(.primary.opacity(0.13))
@@ -125,8 +113,7 @@ private struct LockWidgetView: View {
                     .monospacedDigit()
                     .invalidatableContent()
                 } else {
-                    Text(side.letter)
-                        .font(.system(size: 22, weight: .heavy))
+                    Text(side.letter).font(.system(size: 22, weight: .heavy))
                         .opacity(0.8)
                 }
             }
@@ -155,4 +142,12 @@ private struct LockWidgetView: View {
             Image("moo.cow")
         }
     }
+}
+
+@MainActor
+func widgetLogButton<Content: View>(_ side: Side, isLast: Bool, @ViewBuilder label: () -> Content) -> some View {
+    Button(intent: LogFeedingIntent(side: side), label: label)
+        .buttonStyle(.plain)
+        .invalidatableContent()
+        .accessibilityLabel(side.logLabel(isLast: isLast))
 }

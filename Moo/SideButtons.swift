@@ -36,7 +36,7 @@ struct SideButtons: View {
                                 .contentShape(shape)
                         }
                         .buttonStyle(PressStyle())
-                        .accessibilityLabel(side == selected ? "Log \(side.name.lowercased()) side, last used" : "Log \(side.name.lowercased()) side")
+                        .accessibilityLabel(side.logLabel(isLast: side == selected))
                         .accessibilityAddTraits(side == selected ? .isSelected : [])
                     }
                 }
