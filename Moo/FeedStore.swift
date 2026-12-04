@@ -19,7 +19,7 @@ final class FeedStore {
         let changes = FeedingLog.changes()
         reload()
         changeTask = Task { [weak self] in
-            for await _ in changes { self?.reload(fromNotification: true) }
+            for await _ in changes { self?.reload() }
         }
         clockTask = Task { [weak self] in
             while (try? await Task.sleep(for: .seconds(30))) != nil {
@@ -33,13 +33,10 @@ final class FeedStore {
         clockTask?.cancel()
     }
 
-    func reload(fromNotification: Bool = false) {
+    func reload() {
         let updated = FeedingLog.all()
-        // The app already refreshed after its own write. A coalesced notification can still contain a newer feed.
-        let refreshReminder = !fromNotification || updated.first != last
         if updated != feedings { feedings = updated }
         now = .now
-        if refreshReminder { Task { await FeedReminder.refresh(after: last) } }
     }
 
     func log(_ side: Side) -> () -> Void {

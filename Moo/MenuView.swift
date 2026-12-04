@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Where a menu card leads, when it opens as a sheet.
 enum MenuDestination: String, Identifiable {
-    case history, appIcon, timer, lockScreen, settings, about
+    case history, appIcon, dinnerBell, lockScreen, settings, about
     var id: String { rawValue }
 }
 
@@ -17,8 +17,7 @@ struct MenuView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var shown = false
     @State private var taps = 0
-    @AppStorage(TimerSettings.Key.reminderEnabled, store: TimerSettings.store) private var reminderOn = false
-    @AppStorage(TimerSettings.Key.reminderMinutes, store: TimerSettings.store) private var reminderMinutes = 180
+    @Environment(DinnerBell.self) private var bell
 
     var body: some View {
         ScrollView {
@@ -33,7 +32,7 @@ struct MenuView: View {
                     }
                 }
                 pair(height: 150) {
-                    timerCard
+                    dinnerBellCard
                     lockCard
                 }
                 .pop(4, shown, reduceMotion)
@@ -172,28 +171,25 @@ struct MenuView: View {
         .stickerSurface(tilt: -1)
     }
 
-    private var timerStatus: String {
-        guard reminderOn else { return "Off" }
-        let settings = TimerSettings(reminderEnabled: true, reminderMinutes: reminderMinutes)
-        if let date = FeedReminder.fireDate(after: store.last, settings: settings, now: store.now) {
-            return "Nudge at \(MooTime.clock(date))"
-        }
-        return "Every \(MooTime.intervalShort(minutes: reminderMinutes))"
-    }
-
-    private var timerCard: some View {
-        let status = timerStatus
-        return card(tint: Palette.tilePeach, tilt: -1, label: "Timer, \(status)", action: { open(.timer) }) {
-            VStack(alignment: .leading, spacing: 2) {
-                Image(systemName: reminderOn ? "bell.badge.fill" : "timer")
-                    .font(.system(size: 30, weight: .semibold))
-                    .symbolRenderingMode(.hierarchical)
-                    .padding(.bottom, 6)
+    private var dinnerBellCard: some View {
+        let next = bell.nextRing(after: store.now)
+        let label: LocalizedStringKey = next.map { "Dinner bell, next at \(MooTime.clock($0))" } ?? "Dinner bell, off"
+        let parts = next.map { Calendar.current.dateComponents([.hour, .minute], from: $0) }
+        return card(tint: Palette.tilePeach, tilt: -1, label: label, action: { open(.dinnerBell) }) {
+            VStack(alignment: .leading, spacing: 4) {
+                Image(systemName: next == nil ? "bell.slash.fill" : "bell.fill")
+                    .font(.system(size: 26, weight: .semibold))
+                    .rotationEffect(.degrees(next == nil ? 0 : -14))
+                    .padding(.bottom, 2)
+                if let parts {
+                    BellClock(hour: parts.hour ?? 0, minute: parts.minute ?? 0, font: .title2.weight(.heavy))
+                } else {
+                    Text("Off").styled(.title2.weight(.heavy), Palette.quiet)
+                }
                 Spacer(minLength: 0)
-                Text("Timer").font(.headline.weight(.heavy))
-                Text(status).styled(.footnote.weight(.semibold), Palette.quiet)
+                Text("Dinner bell").font(.headline.weight(.heavy))
                     .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                    .minimumScaleFactor(0.6)
             }
             .foregroundStyle(Palette.text)
             .padding(16)

@@ -74,7 +74,7 @@ struct HomeView: View {
             switch destination {
             case .history: HistoryView()
             case .appIcon: IconPicker()
-            case .timer: TimerView()
+            case .dinnerBell: DinnerBellView()
             case .lockScreen: LockScreenHelpView()
             case .settings: SettingsView()
             case .about: AboutView()
@@ -173,6 +173,7 @@ struct HomeView: View {
 #Preview {
     HomeView()
         .environment(FeedStore())
+        .environment(DinnerBell())
         .fontDesign(.rounded)
 }
 

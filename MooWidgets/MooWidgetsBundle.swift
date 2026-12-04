@@ -8,5 +8,6 @@ struct MooWidgetsBundle: WidgetBundle {
         HomeWidget()
         LogLeftControl()
         LogRightControl()
+        DinnerBellActivity()
     }
 }

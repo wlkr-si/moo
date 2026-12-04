@@ -85,6 +85,8 @@ Two system voices, no custom fonts.
 | Rectangular widget button | `.headline` heavy | |
 | Circular widget | Letter 27 pt heavy; time 13 pt bold | Fixed sizes; the system scales the widget |
 | Home widget | Caption `.caption` bold `quiet`; time `.title` heavy; "ago" `.footnote` semibold; button `.callout` bold, heavy on the filled one | |
+| Bell time (Dinner bell list) | `.largeTitle` bold; AM or PM `.title3` semibold, `quiet` | `.monospacedDigit()`, one line. Follows the phone's 12 or 24 hour setting |
+| Menu card bell time | `.title2` heavy; AM or PM as above | |
 
 Dynamic Type stays on everywhere in the app. Buttons grow with it; the hero shrinks before it wraps.
 
@@ -111,18 +113,27 @@ Reference canvas is 402 x 874 pt (iPhone 17 Pro). 8 pt grid, 16 pt screen margin
   - Night light (tall, the warm glow): a lamp and two faint sparkles. Opens the night light over the menu.
   - App Icon (blush): the three icons fanned, the current one in front.
   - Daisy (butter): Daisy peeking from the corner. Tap her right there for a moo.
-  - Timer (peach) and Lock Screen (cream), side by side. Timer shows a timer symbol and "Off", or a bell and "Nudge at 6:30 PM" when the reminder is on. Lock Screen shows a tiny Lock Screen with the widget and opens a three-step how-to.
+  - Dinner bell (peach) and Lock Screen (cream), side by side. Dinner bell shows a tilted bell and the next bell's time ("11:30 AM"), or a crossed-out bell and "Off" when no bell will ring. Lock Screen shows a tiny Lock Screen with the widget and opens a three-step how-to.
   - Settings (lilac) and About (cow spots), side by side.
 - Small cards sit slightly tilted like stickers (about 1 degree) and straighten when pressed. Sheets open over the menu, so closing one returns to it.
 
-**Timer sheet**
-- Medium and large detents. "Timer" title, then one card per time feature. Today: the next-feed reminder.
-- Reminder card: Daisy on her halo, a toggle "Next-feed reminder" with a status line ("Next nudge at 6:30 PM" or "After your next feed"), then when on: After (2h, 2½h, 3h, 3½h, 4h, segmented, default 3h), Sound (Moo, Chime, None, default Moo), and a peach "Try it" capsule that sends a sample in a few seconds.
-- First time on, iPhone asks for permission. If she says no, a quiet line and an "Open Settings" link.
+**Dinner bell sheet** (her feed times, like the Clock app's alarms)
+- Medium and large detents; large only at accessibility text sizes. "Dinner bell" title top left (`.largeTitle` bold) with the main switch beside it. The main switch shows once there is a time.
+- One `card` list of times, earliest first, `hairline` dividers. Each row: the time, big, and its own switch. A time that will not ring (its switch or the main switch off) turns `quiet`; with the main switch off the row switches go `quiet` too.
+- Tap a time to change it. Swipe to delete, or Delete in the change sheet.
+- Pinned at the bottom: "Add a time" (solid `selected` capsule) and "Try it" (peach capsule), 56 pt tall, side by side; stacked at accessibility sizes. Try it rings the real bell, with its real buttons, a few seconds later.
+- Add and change: a medium sheet with an hour and minute wheel, a glass close button and a glass checkmark. A new time starts three hours after the bell she added or changed last. Changing adds a quiet Delete capsule in `card`.
+- No times yet: Daisy (110 pt) and "All quiet in the barn."
+- If she says no to alarms: a `card` line "Alarms are off for Moo." with "Open Settings". If the phone holds too many alarms: a quiet footnote under the list, "This iPhone holds too many alarms."
+- Bells repeat every day, nights included, and ring whether or not she logged a feed. Logging never moves them. One sound, no names, no presets, no countdowns.
 
-**Reminder notification**
-- Title: "It's been 3 hours". Body: "Last was Left at 1:17 PM." Daisy's face (on her halo) as the picture. Sound: a random cow moo, a chime, or none; always follows the silent switch. Normal interruption level, never Time Sensitive by default.
-- One per feed. It moves every time a feed is logged, undone, edited or deleted. Never repeats, never nags.
+**The ringing bell** (AlarmKit draws it)
+- Title "Time to feed". Stop, and one more button, "10 more minutes", which rings again ten minutes later. The dinner bell sound rings until she stops it, even on silent or in a Focus.
+
+**Dinner bell Live Activity** (Lock Screen and Dynamic Island)
+- Lock Screen: `background` tint. Daisy on her halo (52 pt), "Time to feed" in `.title2` heavy, and at the trailing edge a bell while it rings, or the minutes left counting down after "10 more minutes".
+- Dynamic Island: always Moo's night colors. Compact: Daisy, and the countdown (or a bell) in `butter`. Expanded: Daisy, "Time to feed", the countdown or bell. Minimal: Daisy. Keyline `butter`.
+- No buttons of its own; AlarmKit supplies Stop and "10 more minutes".
 
 **History sheet**
 - Large detent, system grabber, `background` color. "History" title top left.
@@ -150,10 +161,10 @@ Reference canvas is 402 x 874 pt (iPhone 17 Pro). 8 pt grid, 16 pt screen margin
 
 ## Symbols and art
 
-- SF Symbols: `square.grid.2x2` (menu), `lamp.table.fill` (Night light), `gearshape.fill` (Settings), `xmark` (close), `arrow.uturn.backward` (Undo), `l.circle`, `l.circle.fill`, `r.circle`, `r.circle.fill`.
+- SF Symbols: `square.grid.2x2` (menu), `lamp.table.fill` (Night light), `gearshape.fill` (Settings), `xmark` (close), `checkmark` (save), `arrow.uturn.backward` (Undo), `l.circle`, `l.circle.fill`, `r.circle`, `r.circle.fill`, `bell.fill` (Dinner bell, Try it, ringing), `bell.slash.fill` (Dinner bell off), `plus` (Add a time), `trash` (Delete a time).
 - **Fill has two jobs, never on the same surface.** On anything she taps (buttons, widgets, controls), filled means the side she fed on last. In History (ring and rows), filled means Right and outline means Left: rows use `l.circle` and `r.circle.fill`, so each row is the ring's legend and the letter is always there.
 - **Custom symbol `moo.cow`** from [design/glyph-cow.svg](design/glyph-cow.svg): a solid cow head with the eyes and nostrils cut out. One compound path on a 24 unit grid, built to hold at 13 pt. Bring it into the SF Symbols app's custom symbol template (Regular, Small scale as the master; let the app make the other weights) and export to the asset catalog. Used in: inline widget, rectangular widget caption, home widget caption. Nowhere in the app's main screen.
-- **Daisy, the mascot**: [design/mascot-daisy.svg](design/mascot-daisy.svg) (awake) and [design/mascot-daisy-asleep.svg](design/mascot-daisy-asleep.svg) (asleep, night colors). The heart spot on her forehead is the same spot as the app icon: Spot is a close-up of Daisy. She appears on the main screen, in the empty state and on milestone sheets. Nowhere else.
+- **Daisy, the mascot**: [design/mascot-daisy.svg](design/mascot-daisy.svg) (awake) and [design/mascot-daisy-asleep.svg](design/mascot-daisy-asleep.svg) (asleep, night colors). The heart spot on her forehead is the same spot as the app icon: Spot is a close-up of Daisy. She appears on the main screen, in the empty states, on milestone sheets and on the Dinner bell Live Activity. Nowhere else.
 - **Hide spots**: the soft ink blobs from the icon. Allowed on the home widget corner, milestone sheets (as confetti, in butter, blush and moonmilk) and App Store screenshots. Nowhere else.
 
 ## Icon
@@ -196,7 +207,7 @@ Alternate icons, picked from the App Icon card in the menu (three tiles, the cur
 - **Night light:** a 0.6 second cross-fade in and out.
 - **Milestones:** shown once, as a medium sheet, the next time the app is open after the count is crossed (never on the Lock Screen). Hide spots drift down once and settle. One `.success` haptic. Swipe or tap to dismiss.
 - **Reduce Motion:** cross-fades only. No wiggle, no drifting spots.
-- **Sound:** none, except the moo she asks for by tapping Daisy.
+- **Sound:** none, except the moo she asks for by tapping Daisy and the Dinner bell at the times she set.
 
 ## Words
 
@@ -213,6 +224,7 @@ Alternate icons, picked from the App Icon card in the menu (three tiles, the cur
 - Buttons: "Log left side" and "Log right side"; the filled one adds "last used".
 - Hero: "2 hours 14 minutes since the last feed, left side".
 - Day ring: "Yesterday, 8 feeds".
+- Dinner bell card: "Dinner bell, next at 11:30 AM" or "Dinner bell, off". Each time in the list is one switch ("8:30 AM, on") with a "Change time" action; swipe actions delete.
 
 **Where the dairy goes** (serif italic, one line at a time, never on a control)
 
@@ -220,6 +232,7 @@ Alternate icons, picked from the App Icon card in the menu (three tiles, the cur
 | --- | --- |
 | Main screen, no feeds yet (in place of the hero) | The milk bar is open. |
 | History, no feeds yet | Not a single moo yet. |
+| Dinner bell, no times yet | All quiet in the barn. |
 | Tap Daisy by day | moo. |
 | 100 feeds | Legen-dairy. |
 | 500 feeds | Cream of the crop. |
@@ -238,7 +251,7 @@ Rules for the wit: the joke is always on the cow, never on her. Short, warm, one
 - A pun on a button, a time or a side.
 - Jokes about her body, her supply or how much. No udders.
 - A pink side and a blue side.
-- Red, alarms, "overdue", streaks, scores, goals, or anything that judges her.
+- Red, alarms she did not set, "overdue", streaks, scores, goals, or anything that judges her.
 - Pure white at night. A bright fill at night.
 - Color as the only signal.
 - Glass on the side buttons. Custom fonts. Third-party art or icon packs.

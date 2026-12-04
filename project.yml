@@ -1,7 +1,7 @@
 name: Moo
 options:
   deploymentTarget:
-    iOS: "26.0"
+    iOS: "26.1"
 settings:
   base:
     TARGETED_DEVICE_FAMILY: 1
@@ -40,6 +40,8 @@ targets:
           - CFBundleURLName: si.wlkr.moo
             CFBundleURLSchemes: [moo]
         ITSAppUsesNonExemptEncryption: false
+        NSAlarmKitUsageDescription: Moo rings your Dinner bell at the feed times you set.
+        NSSupportsLiveActivities: true
         UILaunchScreen:
           UIColorName: MooBackground
         UISupportedInterfaceOrientations:
