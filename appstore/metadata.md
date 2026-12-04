@@ -12,6 +12,18 @@
 | Privacy policy URL | https://moo.wlkr.si/privacy |
 | Keywords | breastfeeding,nursing,feeding,side,left,right,newborn,baby,log,widget,lock screen,mom,alarm |
 
+## Screenshots
+
+In listing order, from the current build. 6.9 inch (1320 x 2868) in `screenshots`, 6.3 inch (1206 x 2622) in `screenshots/6.3`.
+
+1. Day: the main screen, Left filled, 2h 14m ago
+2. Night: the same screen in Dark Mode, Daisy asleep
+3. Menu: the bento, with the Dinner bell's next time
+4. Dinner bell: a day of feed times (the 6.3 inch shot shows seven so none is cut off)
+5. History
+6. Night light
+7. The milk bar is open: the first launch
+
 ## Promotional text
 
 Which side next? Moo knows.
