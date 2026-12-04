@@ -5,7 +5,7 @@ SIM_TYPE := com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro
 BUNDLE_ID := si.wlkr.moo
 export DEVICE
 
-.PHONY: project sim device upload clean
+.PHONY: project sim device upload family clean
 
 project:
 	xcodegen generate
@@ -45,7 +45,12 @@ upload: project
 	xcodebuild -quiet -project Moo.xcodeproj -scheme Moo -configuration Release \
 		-destination generic/platform=iOS -archivePath build/Moo.xcarchive -allowProvisioningUpdates archive; \
 	xcodebuild -exportArchive -archivePath build/Moo.xcarchive -exportOptionsPlist release/ExportOptions.plist \
-		-exportPath build/export -allowProvisioningUpdates
+		-exportPath build/export -allowProvisioningUpdates; \
+	release/send-to-family.mjs "$(NOTES)"
+
+# Send the current build to the Family TestFlight group. NOTES="..." sets What to Test.
+family:
+	@release/send-to-family.mjs "$(NOTES)"
 
 clean:
 	rm -rf build
