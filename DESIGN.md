@@ -256,4 +256,4 @@ Rules for the wit: the joke is always on the cow, never on her. Short, warm, one
 - Color as the only signal.
 - Glass on the side buttons. Custom fonts. Third-party art or icon packs.
 - Sound she did not ask for.
-- Sync, a second phone, or a watch.
+- Accounts, ads, subscriptions, or tracking of our own.

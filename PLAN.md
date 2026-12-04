@@ -2,7 +2,7 @@
 
 Moo is a free, open-source iPhone app that answers one question at 3 AM: **which side next, and how long since the last feed?** It is built Lock Screen first. The app itself is one screen.
 
-Design rules: [DESIGN.md](DESIGN.md). Mood board: [design/moodboard.html](design/moodboard.html).
+What comes next and when: [ROADMAP.md](ROADMAP.md). Design rules: [DESIGN.md](DESIGN.md). Mood board: [design/moodboard.html](design/moodboard.html).
 
 ## v1 scope
 
@@ -20,12 +20,13 @@ Design rules: [DESIGN.md](DESIGN.md). Mood board: [design/moodboard.html](design
 - **Alternate icons:** Spot (default), Daisy and Butter, picked from the History sheet's menu.
 - **Moo:** tap Daisy, the cow on the main screen, and she gives a soft moo and a wiggle (muted by the silent switch). At night she sleeps: a tap gets a sleepy blink, never a moo. Milestones at 100, 500 and 1,000 feeds, with dairy jokes.
 
-**Not planned:** sync to another phone, Apple Watch.
-
-**Out for v1 (each slots in later without reshaping it)**
+**Out for v1 (each slots in later without reshaping it; the order is in [ROADMAP.md](ROADMAP.md))**
 - Feed timers and durations. Live Activities other than the Dinner bell's.
-- Bottles, pumping, diapers, sleep.
+- Bottles and pumping.
 - Export.
+- Apple Watch. A second phone through iCloud.
+
+**Not doing:** diapers, sleep tracking, and the rest of the roadmap's Not doing list.
 
 ## Decisions
 
@@ -39,7 +40,7 @@ Design rules: [DESIGN.md](DESIGN.md). Mood board: [design/moodboard.html](design
 | Fixing a mis-tap | A log within 2 minutes of the previous one replaces it | Tapping the wrong side on the Lock Screen is fixed by tapping the right one. A double tap never makes two feeds. |
 | What the time means | Time since she tapped | Tap at the start of a feed; feeding intervals are usually counted start to start. |
 | What is filled | The side she fed on last | She thinks "which side did I just use". A filled button reads as selected, and tapping a side fills it. Decided 2026-12-01 after a real-phone test; the first build filled the next side and it read backwards. |
-| Privacy | No account, no network, no analytics | App Store privacy label: Data Not Collected. |
+| Privacy | No account, no network, no analytics | App Store privacy label: Data Not Collected. Usage numbers come only from Apple's own reports, with nothing added to the app. |
 | Project file | XcodeGen `project.yml` is the source of truth; the `.xcodeproj` is generated and not committed | The project stays readable text that any agent can edit. `brew install xcodegen` once. |
 | Identity | Bundle `si.wlkr.moo`, widgets `si.wlkr.moo.widgets`, App Group `group.si.wlkr.moo`, team `QP9SJRTA44` | Existing Apple developer account, automatic signing. |
 | License | MIT, public repo `wlkr-si/moo` | Open source, as asked. |
@@ -151,11 +152,13 @@ Rules for the Dinner bell:
 - When she adds a time, the picker starts three hours after the bell she added or changed most recently. Try it rings the real bell, with its real buttons, a few seconds from now.
 - No countdown timers, names, presets or pause.
 
-**B, feeding timer (later, a possible feature):** add optional `endDate` to `Feeding` (no migration; old feeds have none). A session starts when a side is logged and the timer is on, shows its own Live Activity (ActivityKit) with Daisy, Switch and Done (App Intents), and ends on Done, on the other side, or after an hour. History shows durations. It sends no notifications (`Notifier` is gone), so it stands on its own, apart from the Dinner bell.
+**B, feeding timer (roadmap, January 2027):** add optional `endDate` to `Feeding` (no migration; old feeds have none). A session starts when a side is logged and the timer is on, shows its own Live Activity (ActivityKit) with Daisy, Switch and Done (App Intents), and ends on Done, on the other side, or after an hour. History shows durations. It sends no notifications (`Notifier` is gone), so it stands on its own, apart from the Dinner bell.
 
 **C, countdown timer: not planned.** The Dinner bell replaced it.
 
 ## Later, and where it goes
+
+[ROADMAP.md](ROADMAP.md) says what comes next and when. This table only says how each one fits the code.
 
 | Feature | Change |
 | --- | --- |
