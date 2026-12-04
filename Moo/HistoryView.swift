@@ -55,7 +55,7 @@ struct HistoryView: View {
                     }
                     .onDelete { offsets in
                         withAnimation {
-                            for index in offsets { store.edit(id: feedings[index].id) }
+                            for index in offsets { store.edit(id: feedings[index].id, to: nil) }
                         }
                     }
                 } header: {

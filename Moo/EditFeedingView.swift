@@ -31,7 +31,7 @@ struct EditFeedingView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button {
-                        store.edit(id: feeding.id, replacement: feeding)
+                        store.edit(id: feeding.id, to: feeding)
                         dismiss()
                     } label: {
                         Image(systemName: "checkmark")

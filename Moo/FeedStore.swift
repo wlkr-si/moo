@@ -49,8 +49,8 @@ final class FeedStore {
         }
     }
 
-    func edit(id: UUID, replacement: Feeding? = nil) {
-        FeedingLog.edit(id: id, replacement: replacement)
+    func edit(id: UUID, to replacement: Feeding?) {
+        FeedingLog.edit(id: id, to: replacement)
         reload()
     }
 

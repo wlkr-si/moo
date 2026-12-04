@@ -34,7 +34,8 @@ enum FeedingLog {
         return (feeding, replaced)
     }
 
-    static func edit(id: UUID, replacement: Feeding? = nil) {
+    /// Replaces the feeding with this id, or deletes it when `replacement` is nil.
+    static func edit(id: UUID, to replacement: Feeding?) {
         do {
             try replace(matching: { $0.id == id }, with: replacement)
         } catch {
