@@ -3,26 +3,32 @@
 | Field | Value |
 | --- | --- |
 | Name | Moo: Baby Tracker |
-| Subtitle | Which side next, at a glance |
+| Subtitle | Breastfeeding side tracker |
 | Category | Health and Fitness |
 | Price | Free, no in-app purchases |
 | Age rating | 4+ |
 | Privacy | Data Not Collected |
 | Support URL | https://moo.wlkr.si |
 | Privacy policy URL | https://moo.wlkr.si/privacy |
-| Keywords | breastfeeding,nursing,feeding,side,left,right,newborn,baby,log,widget,lock screen,mom,alarm |
+| Keywords | nursing,breast,feeding,newborn,infant,lactation,postpartum,mom,widget,lock screen,alarm,log,nurse |
 
 ## Screenshots
 
-In listing order, from the current build. 6.9 inch (1320 x 2868) in `screenshots`, 6.3 inch (1206 x 2622) in `screenshots/6.3`.
+In listing order. 6.9 inch (1320 x 2868) in `screenshots`, 6.3 inch (1206 x 2622) in `screenshots/6.3`. Each is a headline over a framed iPhone showing the real app, captured from the current build in the simulator.
 
-1. Day: the main screen, Left filled, 2h 14m ago
-2. Night: the same screen in Dark Mode, Daisy asleep
-3. Menu: the bento, with the Dinner bell's next time
-4. Dinner bell: a day of feed times (the 6.3 inch shot shows seven so none is cut off)
-5. History
-6. Night light
-7. The milk bar is open: the first launch
+1. "Which side next? Right on your Lock Screen." The Lock Screen with Moo's rectangular and circular widgets, and the rectangular widget enlarged
+2. "Tap a side. Moo remembers." Two phones: Left filled 2h 14m ago, then Right tapped and filled, "now"
+3. "Feed times ring like an alarm." The Dinner bell with seven feed times
+4. "Made for 3 AM." The main screen in Dark Mode, Daisy asleep
+5. "Every feed, day by day." History with the Day ring
+6. "A night light for the nursery." Night light
+7. "No account. No ads. No bull." The menu, in light and dark
+
+Header: `header/moo-header.png` (3840 x 1646), Daisy beside the Lock Screen and the main screen, everything important in the middle.
+
+App Preview: `preview/moo-preview.mp4` (886 x 1920, H.264, 30 fps, 27 seconds), recorded from the app in the simulator: logging a feed, the menu, History, the Dinner bell and the night light. No frames or text.
+
+Sources and how to rebuild them: `design/README.md`.
 
 ## Promotional text
 

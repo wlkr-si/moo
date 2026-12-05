@@ -1,0 +1,137 @@
+diff --git a/Moo/DaisyView.swift b/Moo/DaisyView.swift
+index 2128b78..7e8c125 100644
+--- a/Moo/DaisyView.swift
++++ b/Moo/DaisyView.swift
+@@ -15,7 +15,7 @@ struct DaisyView: View {
+     @State private var moos = 0
+     @State private var taps = 0
+     @State private var nods = 0
+-    @State private var clock = Date.now
++    @State private var clock = MooClock.now
+ 
+     private var asleep: Bool { Self.isSleepTime(clock) }
+ 
+@@ -80,7 +80,7 @@ struct DaisyView: View {
+         .task {
+             while !Task.isCancelled {
+                 try? await Task.sleep(for: .seconds(60))
+-                clock = .now
++                clock = MooClock.now
+             }
+         }
+         .accessibilityElement(children: .ignore)
+diff --git a/Moo/DinnerBell.swift b/Moo/DinnerBell.swift
+index b44a081..06c5aa5 100644
+--- a/Moo/DinnerBell.swift
++++ b/Moo/DinnerBell.swift
+@@ -178,6 +178,8 @@ final class DinnerBell {
+         case .denied: permission = .denied
+         @unknown default: permission = .denied
+         }
++        // Staging for App Store captures: the simulator cannot grant AlarmKit, so show the allowed state.
++        if UserDefaults.standard.bool(forKey: "MooStageAlarmsAllowed") { permission = .allowed }
+     }
+ 
+     // Serialize AlarmKit writes. Edits made while a write is in flight request another pass.
+diff --git a/Moo/DinnerBellView.swift b/Moo/DinnerBellView.swift
+index 36ef4d5..a6969fa 100644
+--- a/Moo/DinnerBellView.swift
++++ b/Moo/DinnerBellView.swift
+@@ -19,7 +19,7 @@ struct DinnerBellView: View {
+         .foregroundStyle(Palette.text)
+         .background(Palette.background.ignoresSafeArea())
+         .safeAreaInset(edge: .bottom, spacing: 0) { actions }
+-        .mooSheet(typeSize.isAccessibilitySize ? [.large] : [.medium, .large])
++        .mooSheet(typeSize.isAccessibilitySize || UserDefaults.standard.bool(forKey: "MooStageLarge") ? [.large] : [.medium, .large])
+         .sheet(item: $editing, content: BellTimeSheet.init)
+         .sensoryFeedback(.success, trigger: tries)
+         .animation(.snappy, value: bell.bells)
+diff --git a/Moo/FeedStore.swift b/Moo/FeedStore.swift
+index f07a2c2..b1fb395 100644
+--- a/Moo/FeedStore.swift
++++ b/Moo/FeedStore.swift
+@@ -6,7 +6,7 @@ import OSLog
+ @Observable
+ final class FeedStore {
+     private(set) var feedings: [Feeding] = []
+-    private(set) var now = Date.now
++    private(set) var now = MooClock.now
+     var saveFailed = false
+     var last: Feeding? { feedings.first }
+ 
+@@ -23,7 +23,7 @@ final class FeedStore {
+         }
+         clockTask = Task { [weak self] in
+             while (try? await Task.sleep(for: .seconds(30))) != nil {
+-                self?.now = .now
++                self?.now = MooClock.now
+             }
+         }
+     }
+@@ -36,11 +36,11 @@ final class FeedStore {
+     func reload() {
+         let updated = FeedingLog.all()
+         if updated != feedings { feedings = updated }
+-        now = .now
++        now = MooClock.now
+     }
+ 
+     func log(_ side: Side) -> () -> Void {
+-        guard let entry = save({ try FeedingLog.log(side) }) else { return {} }
++        guard let entry = save({ try FeedingLog.log(side, at: MooClock.now) }) else { return {} }
+         return { [weak self] in
+             self?.save { try FeedingLog.undo(entry.feeding, restoring: entry.replaced) }
+         }
+diff --git a/Moo/HomeView.swift b/Moo/HomeView.swift
+index 4cea1cb..9fbd7a6 100644
+--- a/Moo/HomeView.swift
++++ b/Moo/HomeView.swift
+@@ -87,6 +87,7 @@ struct HomeView: View {
+         .sensoryFeedback(.success, trigger: logCount)
+         .sensoryFeedback(.impact(flexibility: .soft), trigger: undoCount)
+         .onAppear(perform: checkMilestone)
++        .task { await stage() }
+         .onChange(of: scenePhase) { if scenePhase == .active { checkMilestone() } }
+     }
+ 
+@@ -165,6 +166,28 @@ struct HomeView: View {
+         checkMilestone()
+     }
+ 
++    /// Staging for App Store captures: launch with -MooStage "wait:1,menu,wait:0.6,history".
++    private func stage() async {
++        guard let script = UserDefaults.standard.string(forKey: "MooStage") else { return }
++        for step in script.split(separator: ",") {
++            let parts = step.split(separator: ":")
++            switch parts.first.map(String.init) ?? "" {
++            case "wait": try? await Task.sleep(for: .seconds(Double(parts.count > 1 ? String(parts[1]) : "1") ?? 1))
++            case "menu": withAnimation(.snappy(duration: 0.3)) { menuOpen = true }
++            case "close": withAnimation(.snappy(duration: 0.25)) { menuOpen = false }
++            case "history": destination = .history
++            case "bell": destination = .dinnerBell
++            case "lock": destination = .lockScreen
++            case "dismiss": destination = nil
++            case "night": showNightLight(true)
++            case "day": showNightLight(false)
++            case "left": log(.left)
++            case "right": log(.right)
++            default: break
++            }
++        }
++    }
++
+     private func checkMilestone() {
+         if milestone == nil { milestone = Milestone.takeDue(count: store.feedings.count) }
+     }
+diff --git a/Shared/MooClock.swift b/Shared/MooClock.swift
+new file mode 100644
+index 0000000..65c605f
+--- /dev/null
++++ b/Shared/MooClock.swift
+@@ -0,0 +1,6 @@
++import Foundation
++
++/// Staging clock for App Store captures: launch with -MooClockOffset <seconds> to shift what Moo calls now.
++enum MooClock {
++    static var now: Date { Date.now.addingTimeInterval(UserDefaults.standard.double(forKey: "MooClockOffset")) }
++}

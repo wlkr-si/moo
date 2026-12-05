@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Moo App Store screenshots. Open shots.html?shot=1 (1 to 7). Laid out on a 1320 x 2868 canvas;
+     ?w=1206 zooms the same layout down for the 6.3 inch size. render.sh renders every one. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="phone.css">
+<style>
+  html, body { margin: 0; overflow: hidden; }
+  .canvas { position: relative; width: 1320px; height: 2868px; overflow: hidden; }
+  .bg { position: absolute; inset: 0; }
+  .spots { position: absolute; }
+  h1 { position: absolute; top: 200px; left: 90px; right: 90px; margin: 0; text-align: center;
+    font: 800 124px/1.04 "Moo Rounded"; letter-spacing: -2.5px; z-index: 5; }
+  h1 em { font: italic 400 1.08em/1 "Moo Serif"; letter-spacing: -1px; }
+  .light h1 { color: #2A211C; }
+  .dark h1 { color: #EADDCB; }
+  .glow { color: #D6A651; }
+  .callout { position: absolute; z-index: 4; border-radius: 64px; background: #1C1511;
+    box-shadow: 0 50px 90px rgba(42,33,28,0.35), 0 8px 20px rgba(42,33,28,0.25); }
+  .callout svg { display: block; }
+  .daisy { position: absolute; z-index: 6; }
+</style>
+<div class="canvas" id="canvas"></div>
+<script src="widgets.js"></script>
+<script src="phone.js"></script>
+<script src="shots.js"></script>

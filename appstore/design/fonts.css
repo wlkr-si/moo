@@ -1,0 +1,4 @@
+/* The system fonts Moo uses, loaded straight from macOS so the art matches the app. */
+@font-face { font-family: "Moo Rounded"; src: url("file:///System/Library/Fonts/SFNSRounded.ttf"); font-weight: 1 1000; }
+@font-face { font-family: "Moo Pro"; src: url("file:///System/Library/Fonts/SFNS.ttf"); font-weight: 1 1000; }
+@font-face { font-family: "Moo Serif"; src: url("file:///System/Library/Fonts/NewYorkItalic.ttf"); font-style: italic; font-weight: 1 1000; }

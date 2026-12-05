@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- A Lock Screen with Moo's widgets, 402 x 874 pt (iPhone 17 Pro). Render at 3x for a 1206 x 2622 screen. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  html, body { margin: 0; width: 402px; height: 874px; overflow: hidden; background: #14100D; }
+  body { position: relative; }
+  .wall { position: absolute; inset: 0; overflow: hidden;
+    background:
+      radial-gradient(120% 70% at 50% 92%, rgba(214,166,81,0.55) 0%, rgba(122,76,32,0.35) 34%, rgba(20,16,13,0) 70%),
+      radial-gradient(90% 50% at 50% 0%, #2A1E15 0%, #14100D 80%); }
+  .wall svg { position: absolute; }
+  .status { position: absolute; left: 284.67px; top: 25.33px; width: 85px; height: 14.67px; }
+  .date { position: absolute; top: 76px; left: 0; right: 0; text-align: center; color: rgba(255,255,255,0.9);
+    font: 600 20px/1 "Moo Pro"; letter-spacing: 0.1px; display: flex; justify-content: center; gap: 12px; align-items: center; }
+  .w-inline { display: inline-flex; align-items: center; gap: 4px; }
+  .clock { position: absolute; top: 87px; left: 0; right: 0; text-align: center; font: 650 122px/1 "Moo Pro";
+    letter-spacing: -1px; color: transparent;
+    background: linear-gradient(180deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.40) 55%, rgba(255,255,255,0.52) 100%);
+    -webkit-background-clip: text; background-clip: text;
+    filter: drop-shadow(0 0 0.6px rgba(255,255,255,0.7)) drop-shadow(0 6px 18px rgba(0,0,0,0.35)); }
+  .widgets { position: absolute; top: 210px; left: 40px; display: flex; gap: 23px; align-items: center; }
+  .btn { position: absolute; bottom: 38px; width: 50px; height: 50px; border-radius: 50%;
+    background: rgba(255,255,255,0.14); display: grid; place-items: center; }
+  .btn.l { left: 48px; } .btn.r { right: 48px; }
+  .home { position: absolute; bottom: 8px; left: 134px; width: 134px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.92); }
+</style>
+<div class="wall">
+  <!-- Hide spots and the heart spot from the Spot icon, in the warm dark of a nursery -->
+  <svg viewBox="0 0 100 100" width="402" height="402" style="left:0; top:0">
+    <path d="M-6 -6H39C41 8 34 17 24 19C13 21 9 31 -6 30Z" fill="#221912"/>
+    <path d="M106 -6V26C97 29 88 24 86 15C84.5 8 88 1 92 -6Z" fill="#221912"/>
+  </svg>
+  <svg viewBox="0 0 100 100" width="402" height="402" style="left:0; top:472px">
+    <path d="M-6 30C5 26 15 33 14 44C13 55 3 60 -6 58Z" fill="#2A1E15"/>
+    <path d="M106 106H58C56 93 64 84 76 83C88 82 94 72 106 71Z" fill="#2E2117"/>
+    <g transform="translate(14 -2) scale(0.72) rotate(-7 50 52)"><path d="M50 81.5C47.6 81.5 45.4 80 43 78C32.5 69.5 19.6 59.5 18.4 44C17.5 31.8 26.2 22.6 37.4 23C43.4 23.2 47.4 26 49.4 29.8C49.9 30.8 51.3 30.8 51.8 29.8C54.2 25.6 59.2 22.4 65.6 22.8C76.8 23.5 83.6 33.4 81.4 45.6C78.9 59.8 66.6 70 57 78C54.6 80 52.4 81.5 50 81.5Z" fill="#3A2919"/></g>
+  </svg>
+</div>
+<img class="status" src="art/status-right.png">
+<div class="date"><span>Tue Jun 9</span></div>
+<div class="clock">9:41</div>
+<div class="widgets" id="widgets"></div>
+<div class="btn l"><svg width="18" height="26" viewBox="0 0 18 26"><path d="M3 1h12l-1 6H4z M4.5 9h9v15a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 24z" fill="#fff"/><circle cx="9" cy="14" r="1.6" fill="#3a2c20"/></svg></div>
+<div class="btn r"><svg width="26" height="20" viewBox="0 0 26 20"><path d="M3 4h4l2-3h8l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="13" cy="11" r="4.6" fill="#3a2c20"/><circle cx="13" cy="11" r="3" fill="#fff"/></svg></div>
+<div class="home"></div>
+<script src="widgets.js"></script>
+<script>
+  document.getElementById('widgets').innerHTML = rectangularWidget({ side: 'left', ago: '2h 14m ago' }) + circularWidget({ side: 'left' });
+</script>

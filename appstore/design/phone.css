@@ -1,0 +1,21 @@
+/* An iPhone 17 Pro style frame, drawn from scratch: thin even bezel, aluminum edge, Dynamic Island. */
+.phone { position: absolute; z-index: 2; }
+.phone .body { position: absolute; inset: 0; border-radius: var(--R);
+  background: linear-gradient(135deg, #8f8981 0%, #ebe7e0 16%, #bdb7ae 38%, #f6f3ee 60%, #a39c93 82%, #dcd7cf 100%);
+  box-shadow: var(--shadow); }
+.phone .body::before { content: ""; position: absolute; inset: calc(var(--rim) * 0.35); border-radius: calc(var(--R) - var(--rim) * 0.35);
+  box-shadow: inset 0 0 0 calc(var(--rim) * 0.25) rgba(255,255,255,0.55); }
+.phone .bezel { position: absolute; inset: var(--rim); border-radius: calc(var(--R) - var(--rim)); background: #0a0a0b;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.9); }
+.phone .screen { position: absolute; inset: var(--b); border-radius: var(--r); overflow: hidden; background: #000; }
+.phone .screen img { display: block; width: 100%; height: 100%; }
+.phone .island { position: absolute; left: 50%; transform: translateX(-50%); top: var(--it); width: var(--iw); height: var(--ih);
+  border-radius: 999px; background: #000; }
+.phone .island::after { content: ""; position: absolute; right: calc(var(--ih) * 0.32); top: 50%; width: calc(var(--ih) * 0.36); height: calc(var(--ih) * 0.36);
+  transform: translateY(-50%); border-radius: 50%; background: radial-gradient(circle at 40% 40%, #2b3240 0%, #0d1018 60%, #050608 100%); }
+.phone .gloss { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 45%); }
+.phone .key { position: absolute; width: var(--kw); border-radius: calc(var(--kw) * 0.8);
+  background: linear-gradient(90deg, #8a847c 0%, #e8e4dd 45%, #a8a198 100%); }
+.phone .key.l { left: calc(var(--kw) * -0.85); }
+.phone .key.r { right: calc(var(--kw) * -0.85); }
