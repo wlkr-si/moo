@@ -45,8 +45,21 @@ No account. No ads. No bull. Everything stays on your phone.
 
 Free and open source.
 
-## Review notes
 
-Moo's main feature is its Lock Screen widget. To try it: long-press the Lock Screen, tap Customize, choose the Lock Screen, tap the widget area and add Moo, then tap Left or Right to log a feed. Moo also has Home Screen widgets, Control Center controls and Siri phrases ("Moo left", "Moo right"). There is no account or sign-in, and no data leaves the device.
+## App Review notes
 
-To try the Dinner bell: tap the menu button, then Dinner bell. Add a time, or tap Try it to hear the real bell a few seconds later. Under the times, Sound or Vibrate sets whether bells ring or only vibrate. The first time a bell is added, iOS asks to let Moo set alarms; allow it so bells can ring. The sheet offers Open Settings if it was declined.
+Pasted into App Review Information, Notes. Answers Apple's 2.1 Information Needed request of 2026-12-04.
+
+1. Screen recording: attached to this submission. It was captured on a physical iPhone 17 Pro Max running the latest iOS. It starts with launching Moo from the Home Screen and shows the typical flow: logging a feed, History (editing and deleting a feed), the Dinner bell, and logging from the Lock Screen widget. Moo has no accounts, no sign-in, no user-generated content shared with anyone, and no paid content, so none of those flows exist.
+
+2. Purpose and audience: Moo is a free breastfeeding side tracker for nursing parents of newborns. At night, half asleep, parents forget which side the baby fed on last and how long ago. Moo answers that at a glance and logs a feed with one tap from the Lock Screen, so a parent holding a baby doesn't have to unlock the phone and open an app. The Dinner bell rings at the feed times the parent sets.
+
+3. Setup and main features: no login, no setup and no sample files. Open Moo and tap Left or Right to log a feed. The filled side is the one fed on last, with the time since. The menu button (four squares) opens History (tap a feed to change its side or time, swipe to delete), Dinner bell, Night light, App Icon, Daisy, Lock Screen help, Settings and About.
+Lock Screen widget: long-press the Lock Screen, tap Customize, choose the Lock Screen, tap the widget area and add Moo, then tap Left or Right. Moo also has Home Screen widgets, Control Center controls and Siri phrases ("Moo left", "Moo right").
+Dinner bell: menu, then Dinner bell. Add a time, or tap Try it to hear the bell a few seconds later. Sound or Vibrate sets whether bells ring or only vibrate. The first time a bell is added, iOS asks to let Moo set alarms; allow it so bells can ring.
+
+4. External services: none. Moo runs entirely on the device with Apple frameworks only (SwiftUI, WidgetKit, App Intents, AlarmKit, ActivityKit). No network access, servers, third-party SDKs, analytics, AI services, logins or payments. Feeds are stored in one file on the device.
+
+5. Regional differences: none. Moo works the same in every region where it is available.
+
+6. Regulated industry and third-party material: Moo is not a medical device and gives no medical advice; it only records which side and when, as a personal log. It contains no protected third-party material. The cow sounds are public domain recordings (CC0 1.0, Freesound), the dinner bell sound was synthesized for Moo, and all art is original.
