@@ -1,6 +1,6 @@
 # App Store listing
 
-Version 1.0 (build 7) is live. Version 1.0.1 is a draft in App Store Connect with everything below: the new subtitle, keywords, description, screenshots and App Preview. It still needs What's New, a build and submitting.
+Version 1.0 (build 7) is live. Version 1.0.1 is a draft in App Store Connect with everything below: the new subtitle, keywords, description, screenshots and App Preview. It still needs a build and submitting.
 
 | Field | Value |
 | --- | --- |
@@ -32,6 +32,12 @@ App Preview: `preview/moo-preview.mp4` (886 x 1920, H.264, 30 fps, 27 seconds), 
 
 Sources and how to rebuild them: `design/README.md`.
 
+## What's New in 1.0.1
+
+Ask Siri "Moo, which side?" and she tells you which side is next and how long it has been, even with the phone locked and your hands full.
+
+Daisy is bundled up for winter in a knit hat and scarf.
+
 ## Promotional text
 
 Which side next? Moo knows.
@@ -43,6 +49,7 @@ Moo remembers which side you fed on last, so you don't have to.
 Tap Left or Right on your Lock Screen when a feed starts. Moo shows the side you fed on last and how long it has been, right on your Lock Screen, your Home Screen and in StandBy on the nightstand.
 
 • One tap from the Lock Screen, the Home Screen, Control Center, the Action Button or Siri ("Moo left").
+• Hands full? Ask Siri "Moo, which side?" and hear which side is next and how long it has been.
 • The side you fed on last is always the filled one, so you know to switch. The time since is always there.
 • History keeps every feed, with a little day ring that shows your rhythm.
 • A Dinner bell for the feed times you set. Each one goes off like an alarm until you stop it. Choose Sound, which rings even on silent, or Vibrate.
@@ -63,7 +70,7 @@ Pasted into App Review Information, Notes. Version 1.0 answered Apple's 2.1 Info
 2. Purpose and audience: Moo is a free breastfeeding side tracker for nursing parents of newborns. At night, half asleep, parents forget which side the baby fed on last and how long ago. Moo answers that at a glance and logs a feed with one tap from the Lock Screen, so a parent holding a baby doesn't have to unlock the phone and open an app. The Dinner bell rings at the feed times the parent sets.
 
 3. Setup and main features: no login, no setup and no sample files. Open Moo and tap Left or Right to log a feed. The filled side is the one fed on last, with the time since. The menu button (four squares) opens History (tap a feed to change its side or time, swipe to delete), Dinner bell, Night light, App Icon, Daisy, Lock Screen help, Settings and About.
-Lock Screen widget: long-press the Lock Screen, tap Customize, choose the Lock Screen, tap the widget area and add Moo, then tap Left or Right. Moo also has Home Screen widgets, Control Center controls and Siri phrases ("Moo left", "Moo right").
+Lock Screen widget: long-press the Lock Screen, tap Customize, choose the Lock Screen, tap the widget area and add Moo, then tap Left or Right. Moo also has Home Screen widgets, Control Center controls and Siri phrases ("Moo left", "Moo right", and "Moo which side", which answers out loud without opening the app).
 Dinner bell: menu, then Dinner bell. Add a time, or tap Try it to hear the bell a few seconds later. Sound or Vibrate sets whether bells ring or only vibrate. The first time a bell is added, iOS asks to let Moo set alarms; allow it so bells can ring.
 
 4. External services: none. Moo runs entirely on the device with Apple frameworks only (SwiftUI, WidgetKit, App Intents, AlarmKit, ActivityKit). No network access, servers, third-party SDKs, analytics, AI services, logins or payments. Feeds are stored in one file on the device.

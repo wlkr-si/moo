@@ -8,6 +8,7 @@ What comes next and when: [ROADMAP.md](ROADMAP.md). Design rules: [DESIGN.md](DE
 
 **In**
 - Log a feed as Left or Right with one tap from: the Lock Screen widget, the Home Screen and StandBy widget, two controls (Lock Screen corners, Control Center, Action Button) and Siri ("Moo left", "Moo right").
+- Ask Siri "Moo, which side?" and she says which side is next and how long ago the last feed was, without opening Moo, even on a locked phone (1.0.1).
 - See the side she fed on last (filled, like a selected switch) and the time since on the Lock Screen (rectangular, circular and inline widgets), the Home Screen and in the app.
 - History: a list grouped by day. Swipe to delete. Tap to change the side or the time.
 - **Dinner bell:** feed times she sets, each one a daily alarm until she stops it. She picks Sound (a dinner bell, even on silent) or Vibrate. See Dinner bell below.
@@ -85,7 +86,8 @@ The rule that keeps it simple: **views only read; only `FeedingLog` writes feeds
 - `EditFeedingView`: side picker and time picker.
 - `DinnerBell`: the list of bells and the main switch. The only code that writes bells and talks to AlarmKit. Views read it and call its methods.
 - `DinnerBellView`: the Dinner bell sheet.
-- `MooShortcuts` (`AppShortcutsProvider`): phrases "\(.applicationName) left", "\(.applicationName) right", "Log left side in \(.applicationName)". These also appear in Shortcuts and the Action Button picker.
+- `WhichSideIntent`: reads `FeedingLog.last` and answers out loud ("Right is next. The last feed was on the left, 2 hours, 14 minutes ago."). Read only, so it runs on a locked phone.
+- `MooShortcuts` (`AppShortcutsProvider`): "\(.applicationName) which side" and its variants for `WhichSideIntent`, and phrases "\(.applicationName) left", "\(.applicationName) right", "Log left side in \(.applicationName)". These also appear in Shortcuts and the Action Button picker.
 
 ### Widgets
 

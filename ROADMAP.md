@@ -4,7 +4,7 @@ Moo grows up with the baby. The main screen stays one question; everything new l
 
 The order is the plan and the months are a guide. One small release a month.
 
-- **Dec 2026: 1.0 in the App Store.** Fix only what real 3 AM use shows. Start a weekly usage report from Apple's own numbers.
+- **Dec 2026: 1.0 in the App Store.** Fix only what real 3 AM use shows. Start a weekly usage report from Apple's own numbers. 1.0 live 2026-12-10; 1.0.1 adds Siri "which side?" and Daisy's winter look.
 - **Jan 2027: Feed timer.** Optional. How long a feed lasted, with Switch and Done on the Lock Screen.
 - **Feb 2027: Apple Watch.** Left or Right on the wrist, last side on the watch face.
 - **Mar 2027: Rhythm and export.** A week view with plain facts, a one-page summary for the pediatrician, a backup file.

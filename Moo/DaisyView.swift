@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Daisy, the mascot. Awake and blinking from 7 AM to 9 PM, asleep overnight, whatever the appearance.
 /// Dark Mode only changes her colors. Tap her while she is awake for a soft moo and a wiggle.
+/// In winter she wears a knit hat and scarf.
 struct DaisyView: View {
     var size: CGFloat = 180
     var interactive = true
@@ -25,6 +26,22 @@ struct DaisyView: View {
         return hour >= 21 || hour < 7
     }
 
+    /// December through February, except where those months are summer.
+    static func isWinter(_ date: Date, region: Locale.Region? = Locale.current.region) -> Bool {
+        let month = Calendar.current.component(.month, from: date)
+        guard month == 12 || month <= 2 else { return false }
+        return !southernRegions.contains(region?.identifier ?? "")
+    }
+
+    private static let southernRegions: Set<String> = [
+        "AR", "AU", "BO", "BR", "BW", "CL", "FJ", "LS", "MG", "MU", "MZ", "NA", "NZ", "PE", "PY", "SZ", "UY", "ZA", "ZM", "ZW",
+    ]
+
+    private var winter: Bool { Self.isWinter(clock) }
+
+    /// Asleep, she always wears her night colors; awake, the appearance decides.
+    private var nightColors: Bool { asleep || scheme == .dark }
+
     private var imageName: String {
         if asleep { return "DaisyAsleep" }
         if scheme == .dark { return blinking ? "DaisyAsleep" : "DaisyNight" }
@@ -36,9 +53,16 @@ struct DaisyView: View {
             Circle()
                 .fill(showsHalo ? Palette.halo : .clear)
                 .frame(width: size * 0.78, height: size * 0.78)
-            Image(imageName)
-                .resizable()
-                .scaledToFit()
+            ZStack {
+                Image(imageName)
+                    .resizable()
+                    .scaledToFit()
+                if winter {
+                    Image(nightColors ? "DaisyWinterNight" : "DaisyWinter")
+                        .resizable()
+                        .scaledToFit()
+                }
+            }
                 .frame(width: size, height: size)
                 .keyframeAnimator(initialValue: 0.0, trigger: wiggles) { content, angle in
                     content.rotationEffect(.degrees(angle), anchor: .bottom)
@@ -84,7 +108,7 @@ struct DaisyView: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Daisy")
+        .accessibilityLabel(winter ? "Daisy, in her winter hat and scarf" : "Daisy")
         .accessibilityAddTraits(interactive ? .isButton : [])
     }
 

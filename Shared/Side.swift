@@ -5,6 +5,7 @@ enum Side: String, Codable, CaseIterable, Sendable, AppEnum {
 
     var name: String { self == .left ? "Left" : "Right" }
     var letter: String { self == .left ? "L" : "R" }
+    var other: Side { self == .left ? .right : .left }
 
     func circleSymbol(filled: Bool) -> String {
         "\(letter.lowercased()).circle\(filled ? ".fill" : "")"

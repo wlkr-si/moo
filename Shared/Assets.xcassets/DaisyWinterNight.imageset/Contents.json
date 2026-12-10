@@ -1,0 +1,15 @@
+{
+  "images": [
+    {
+      "filename": "mascot-daisy-winter-night.svg",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "preserves-vector-representation": true
+  }
+}
