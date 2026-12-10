@@ -191,13 +191,18 @@ Icon Composer build:
 - The flat SVGs carry no shadow or gloss. Icon Composer supplies those.
 - Check it on a Home Screen in default, dark, tinted and clear before shipping, and at Settings size (29 pt).
 
-Alternate icons, picked from the App Icon card in the menu (three tiles, the current one ringed in `text`):
+Alternate icons, picked from the App Icon card in the menu (a grid three to a row, the current one ringed in `text`; the card fans the current icon in front of two others):
 
 | Name | File | What it is |
 | --- | --- | --- |
 | Spot | default | |
 | Daisy | [icon-daisy.svg](design/icon-daisy.svg) | The mascot on clover |
 | Butter | [icon-butter.svg](design/icon-butter.svg) | Spot on butter yellow |
+| Strawberry | [icon-strawberry.svg](design/icon-strawberry.svg) | Spot on strawberry milk pink, `#FAD3DA` to `#F0A8B6` |
+| Blueberry | [icon-blueberry.svg](design/icon-blueberry.svg) | Spot on blueberry milk, `#DEDCF5` to `#B7B3E6` |
+| Chocolate | [icon-chocolate.svg](design/icon-chocolate.svg) | A milk heart (`#FBF3E5` to `#E6D3B8`) on chocolate milk (`#8A5A3E` to `#5E3A27`), spots `#3B2519` |
+
+The flavors are milk flavors on purpose: Spot's same spots and heart, only the milk changes. Rendered to 1024 PNGs without alpha with headless Chrome.
 
 ## Motion and haptics
 

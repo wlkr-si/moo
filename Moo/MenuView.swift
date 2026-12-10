@@ -135,7 +135,7 @@ struct MenuView: View {
 
     private var iconCard: some View {
         let current = MooIcon.current
-        let order = MooIcon.allCases.filter { $0 != current } + [current]
+        let order = Array(MooIcon.allCases.filter { $0 != current }.prefix(2)) + [current]
         return card(tint: Palette.tileBlush, tilt: 1.4, label: "App Icon, \(current.name)", action: { open(.appIcon) }) {
             VStack(alignment: .leading, spacing: 8) {
                 ZStack {

@@ -36,6 +36,8 @@ Sources and how to rebuild them: `design/README.md`.
 
 Ask Siri "Moo, which side?" and she tells you which side is next and how long it has been, even with the phone locked and your hands full.
 
+Three new app icons: Strawberry, Blueberry and Chocolate.
+
 Daisy is bundled up for winter in a knit hat and scarf.
 
 ## Promotional text
@@ -54,6 +56,7 @@ Tap Left or Right on your Lock Screen when a feed starts. Moo shows the side you
 • History keeps every feed, with a little day ring that shows your rhythm.
 • A Dinner bell for the feed times you set. Each one goes off like an alarm until you stop it. Choose Sound, which rings even on silent, or Vibrate.
 • A night light for dark nurseries.
+• Six app icons, from Spot to Chocolate.
 • Made for 3 AM: warm darks, big buttons, and no sound unless you ask for it. Daisy moos only when you tap her, and the Dinner bell rings only at the times you set.
 
 No account. No ads. No bull. Everything stays on your phone.

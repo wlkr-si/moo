@@ -3,6 +3,7 @@ import UIKit
 
 enum MooIcon: String, CaseIterable {
     case spot = "Spot", daisy = "Daisy", butter = "Butter"
+    case strawberry = "Strawberry", blueberry = "Blueberry", chocolate = "Chocolate"
 
     var name: String { rawValue }
     var preview: String { "Icon" + name }
@@ -13,7 +14,7 @@ enum MooIcon: String, CaseIterable {
     }
 }
 
-/// Spot, Daisy or Butter on the Home Screen.
+/// Spot, Daisy or one of the milk flavors on the Home Screen, three to a row.
 struct IconPicker: View {
     @State private var current = UIApplication.shared.alternateIconName
 
@@ -21,7 +22,7 @@ struct IconPicker: View {
         VStack(alignment: .leading, spacing: 18) {
             sheetTitle("App Icon")
                 .foregroundStyle(Palette.text)
-            HStack(spacing: 20) {
+            LazyVGrid(columns: Array(repeating: GridItem(.fixed(74), spacing: 20), count: 3), alignment: .leading, spacing: 16) {
                 ForEach(MooIcon.allCases, id: \.self) { icon in
                     let key = icon.alternateName
                     Button(action: { choose(key) }) {
@@ -47,7 +48,7 @@ struct IconPicker: View {
         }
         .padding(24)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .presentationDetents([.height(240)])
+        .presentationDetents([.height(340)])
         .presentationBackground(Palette.background)
         .sensoryFeedback(.selection, trigger: current)
     }
