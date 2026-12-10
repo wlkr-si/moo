@@ -48,7 +48,13 @@ try {
   if (!inGroup) asc('POST', '/v1/betaGroups/' + FAMILY + '/relationships/builds', { data: [{ type: 'builds', id: build }] });
   const state = () => asc('GET', '/v1/builds/' + build + '/buildBetaDetail').data.attributes.externalBuildState;
   if (state() === 'READY_FOR_BETA_SUBMISSION') {
-    asc('POST', '/v1/betaAppReviewSubmissions', { data: { type: 'betaAppReviewSubmissions', relationships: { build: { data: { type: 'builds', id: build } } } } });
+    try {
+      asc('POST', '/v1/betaAppReviewSubmissions', { data: { type: 'betaAppReviewSubmissions', relationships: { build: { data: { type: 'builds', id: build } } } } });
+    } catch (error) {
+      // Apple reviews one build per version at a time. The build is already in the group, so run `make family` again once the other one clears.
+      if (!String(error.message).includes('ANOTHER_BUILD_IN_REVIEW')) throw error;
+      console.log('Apple is still reviewing an earlier build of this version. Run make family again once it clears.');
+    }
   }
   console.log('Build ' + buildNumber + ' for Family: ' + state());
 } finally {
