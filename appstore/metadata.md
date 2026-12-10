@@ -1,5 +1,7 @@
 # App Store listing
 
+Version 1.0 (build 7) is live. Version 1.0.1 is a draft in App Store Connect with everything below: the new subtitle, keywords, description, screenshots and App Preview. It still needs What's New, a build and submitting.
+
 | Field | Value |
 | --- | --- |
 | Name | Moo: Baby Tracker |
@@ -54,9 +56,9 @@ Free and open source.
 
 ## App Review notes
 
-Pasted into App Review Information, Notes. Answers Apple's 2.1 Information Needed request of 2026-12-04.
+Pasted into App Review Information, Notes. Version 1.0 answered Apple's 2.1 Information Needed request of 2026-12-04 with a screen recording; from 1.0.1 item 1 points back to it.
 
-1. Screen recording: attached to this submission. It was captured on a physical iPhone 17 Pro Max running the latest iOS. It starts with launching Moo from the Home Screen and shows the typical flow: logging a feed, History (editing and deleting a feed), the Dinner bell, and logging from the Lock Screen widget. Moo has no accounts, no sign-in, no user-generated content shared with anyone, and no paid content, so none of those flows exist.
+1. Screen recording: given with version 1.0, captured on a physical iPhone 17 Pro Max. The flows it shows (logging a feed, History, the Dinner bell, logging from the Lock Screen widget) are unchanged. Moo has no accounts, no sign-in, no user-generated content shared with anyone, and no paid content.
 
 2. Purpose and audience: Moo is a free breastfeeding side tracker for nursing parents of newborns. At night, half asleep, parents forget which side the baby fed on last and how long ago. Moo answers that at a glance and logs a feed with one tap from the Lock Screen, so a parent holding a baby doesn't have to unlock the phone and open an app. The Dinner bell rings at the feed times the parent sets.
 
