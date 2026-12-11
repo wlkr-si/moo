@@ -36,6 +36,8 @@ Sources and how to rebuild them: `design/README.md`.
 
 Ask Siri "Moo, which side?" and she tells you which side is next and how long it has been, even with the phone locked and your hands full.
 
+New Auto appearance: Moo turns dark at 9 PM and light again at 7 AM, while the rest of your phone stays as it is.
+
 Three new app icons: Strawberry, Blueberry and Chocolate.
 
 Daisy is bundled up for winter in a knit hat and scarf.

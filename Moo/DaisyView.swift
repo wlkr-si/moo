@@ -21,7 +21,7 @@ struct DaisyView: View {
     private var asleep: Bool { Self.isSleepTime(clock) }
 
     /// Overnight, when a moo could wake the baby.
-    static func isSleepTime(_ date: Date) -> Bool {
+    nonisolated static func isSleepTime(_ date: Date) -> Bool {
         let hour = Calendar.current.component(.hour, from: date)
         return hour >= 21 || hour < 7
     }

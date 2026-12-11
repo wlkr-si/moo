@@ -1,17 +1,18 @@
 import SwiftUI
 
-/// Light, Dark or follow the phone. Stored on this device only.
+/// Follow the phone, Auto (dark while Daisy sleeps, 9 PM to 7 AM), Light or Dark. Stored on this device only.
 enum Appearance: String, CaseIterable, Identifiable {
-    case system, light, dark
+    case system, auto, light, dark
 
     static let storageKey = "moo.appearance"
 
     var id: String { rawValue }
     var name: String { rawValue.capitalized }
 
-    var scheme: ColorScheme? {
+    func scheme(at date: Date) -> ColorScheme? {
         switch self {
         case .system: nil
+        case .auto: DaisyView.isSleepTime(date) ? .dark : .light
         case .light: .light
         case .dark: .dark
         }

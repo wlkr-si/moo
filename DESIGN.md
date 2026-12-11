@@ -12,11 +12,11 @@ Art sources are the SVGs in [design/](design/). This file is the reference for t
 3. **Filled is the side she fed on last.** On anything she can tap, the side she fed on last is a solid fill, like a selected switch, and the other side is an outline. Tapping a side fills it. She switches to the outlined side next time. Lock Screen widgets are one color, so shape carries the meaning and color only supports it. (Decided 2026-12-01 after a real-phone test: a filled "next" side read as "the side I just used".)
 4. **Plain labels, dairy wit.** Buttons and times read instantly at 3 AM. The humor lives in the margins: empty states, milestones, icon names, the App Store.
 5. **Native to the bone.** System fonts, SF Symbols, system materials, haptics and controls. Liquid Glass only where the system puts it. No third-party packages.
-6. **Nothing to set up.** No account, no onboarding, no helper text. Settings exists but holds only Appearance (System, Light, Dark) and Daisy's moo, and nothing needs changing to start.
+6. **Nothing to set up.** No account, no onboarding, no helper text. Settings exists but holds only Appearance (System, Auto, Light, Dark) and Daisy's moo, and nothing needs changing to start.
 
 ## Color
 
-Asset catalog color sets, each with an Any (Day) and Dark (Night) appearance. The app follows the system appearance.
+Asset catalog color sets, each with an Any (Day) and Dark (Night) appearance. The app follows the system appearance unless Settings says otherwise. Auto is dark from 9 PM to 7 AM, the hours Daisy sleeps, and light the rest of the day, whatever the phone is set to. It needs no location, unlike sunset and sunrise, and night feeds follow the clock, not the sun.
 
 | Token | Day | Night | Used for |
 | --- | --- | --- | --- |
