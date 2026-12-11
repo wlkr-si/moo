@@ -1,6 +1,6 @@
 # App Store listing
 
-Version 1.0 (build 7) is live. Version 1.0.1 is a draft in App Store Connect with everything below: the new subtitle, keywords, description, screenshots and App Preview. It still needs a build and submitting.
+Version 1.0 (build 7) is live. Version 1.0.1 (build 10) was submitted for App Review on 2026-12-11 with everything below, and releases automatically once approved.
 
 | Field | Value |
 | --- | --- |
