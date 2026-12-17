@@ -1,7 +1,6 @@
 # Moo
 
-[![Part of WLKR.SI](https://wlkr.si/brand/part-of-wlkr-si-light.svg#gh-light-mode-only)](https://wlkr.si)
-[![Part of WLKR.SI](https://wlkr.si/brand/part-of-wlkr-si-dark.svg#gh-dark-mode-only)](https://wlkr.si)
+[![Part of WLKR.SI](https://wlkr.si/badge.svg)](https://wlkr.si)
 
 Which side next? A small, free, open-source breastfeeding side tracker for iPhone, built Lock Screen first.
 
