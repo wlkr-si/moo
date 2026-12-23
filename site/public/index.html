@@ -19,6 +19,11 @@ h2{font-size:22px;margin:32px 0 6px;font-weight:800}
 p{margin:0 0 14px}a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px}a:hover{text-decoration-color:currentColor}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
 .links a{display:inline-block;padding:10px 16px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font-weight:700;font-size:15px}
+.get{margin:0 0 28px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:99px;background:var(--text);color:var(--bg);font-weight:800;font-size:17px;line-height:1.2;text-decoration:none;transition:transform 160ms ease-out,opacity 160ms ease-out}
+.cta:active{transform:scale(.97)}
+.cta:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.cta:hover{opacity:.88}}
 .daisy{margin:44px 0 0}
 .small{color:var(--quiet);font-size:15px}</style>
 <script type="module" src="/site-footer.js"></script>
@@ -29,6 +34,7 @@ p{margin:0 0 14px}a{color:inherit;text-decoration-color:var(--line);text-underli
 </div>
 <h1>Moo</h1>
 <p class="voice">Which side next? Moo knows.</p>
+<div class="get"><a class="cta" href="https://apps.apple.com/app/moo-baby-tracker/id6841666299">Get Moo on the App Store</a></div>
 <p>Moo is a small iPhone app for nursing mothers. Tap Left or Right on your Lock Screen when a feed starts, and Moo shows which side is next and how long it has been: on the Lock Screen, the Home Screen, in StandBy and in the app.</p>
 <p>Set the feed times you want in the Dinner bell, and it goes off like an alarm until you stop it. Choose Sound, which rings even on silent, or Vibrate.</p>
 <p>No account. No ads. No bull. Your feeds stay on your phone.</p>
